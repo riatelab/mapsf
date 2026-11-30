@@ -461,3 +461,10 @@ get_point_cols <- function(pch, col, border){
   pt_bg <- col
   return(list(col = pt_col, bg = pt_bg))
 }
+
+get_leg_title <- function(leg_title, var){
+  if (length(leg_title) %in% 1:2 && "auto" %in% leg_title){
+    return(var)
+  }
+  return(leg_title)
+}

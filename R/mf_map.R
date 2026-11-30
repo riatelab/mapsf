@@ -624,7 +624,7 @@ mf_map <- function(x,
                    bg,
                    add,
                    leg_pos = "auto",
-                   leg_title,
+                   leg_title = "auto",
                    leg_title_cex,
                    leg_val_cex,
                    leg_val_rnd,
@@ -661,6 +661,7 @@ mf_map <- function(x,
 
   if (type != "base") {
     argx$leg_pos <- get_leg_pos(x, leg_pos)
+    argx$leg_title <- get_leg_title(leg_title, var)
     argx <- check_args(argx, type)
   }
 
