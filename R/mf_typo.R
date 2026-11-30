@@ -1,76 +1,59 @@
 typo <- function(x,
                  var,
                  pal,
-                 alpha = NULL,
-                 rev = FALSE,
+                 alpha,
+                 rev,
                  val_order,
                  border,
-                 pch = 21,
-                 cex = 2,
-                 lwd = .7,
-                 col_na = "white",
-                 extent = x,
+                 pch,
+                 cex,
+                 lwd,
+                 col_na,
+                 extent,
                  bg,
-                 expandBB = rep(0, 4),
-                 leg_pos = "top",
-                 leg_title = var,
-                 leg_title_cex = .8,
-                 leg_val_cex = .6,
-                 leg_no_data = "No data",
-                 leg_frame = FALSE,
+                 expandBB,
+                 leg_pos,
+                 leg_title,
+                 leg_title_cex,
+                 leg_val_cex,
+                 leg_no_data,
+                 leg_frame,
                  leg_frame_border,
-                 leg_adj = c(0, 0),
-                 leg_size = 1,
+                 leg_adj,
+                 leg_size,
                  leg_box_border,
-                 leg_box_cex = c(1, 1),
+                 leg_box_cex,
                  leg_fg,
                  leg_bg,
-                 add) {
+                 add,
+                 geom_type) {
   # default
   op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
   on.exit(par(op), add = TRUE)
 
-  bgc <- go(bg, "background")
-  pal <- go(pal, "pal_quali")
-  leg_box_border <- go(leg_box_border, "highlight")
-  leg_fg <- go(leg_fg, "highlight")
-  leg_bg <- go(leg_bg, "foreground")
-  leg_frame_border <- go(leg_frame_border, "foreground")
-
-  lwd <- lwd[[1]]
-  cex <- cex[[1]]
-  pch <- pch[[1]]
+  lwd <- length_arg(lwd)
+  cex <- length_arg(cex)
+  pch <- length_arg(pch)
+  border <- length_arg(border)
 
   # get modalities
-  val_order <- get_modalities(
-    x = x[[var]],
-    val_order = val_order
-  )
-
-  # get color list and association
+  val_order <- get_modalities(x = x[[var]], val_order = val_order  )
+  # get the color palette
   pal <- get_the_pal(
-    pal = pal, nbreaks = length(val_order),
-    alpha = alpha, rev = !rev
-  )
-  # get color vector
-  mycols <- get_col_typo(
-    x = x[[var]], pal = pal,
-    val_order = val_order
-  )
-
-  no_data <- FALSE
-  if (max(is.na(mycols)) == 1) {
-    no_data <- TRUE
-  }
-  mycols[is.na(mycols)] <- col_na
+    pal = pal, nbreaks = length(val_order), alpha = alpha, rev = !rev)
+  # get the color vector
+  cols <- get_col_typo(
+    x = x[[var]], pal = pal, val_order = val_order)
+  ## NA mgmt
+  no_data <- ifelse(any(is.na(cols)), TRUE, FALSE)
+  cols[is.na(cols)] <- col_na
 
   if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bgc = bgc)
+    mf_ini(x, expandBB = expandBB, extent = extent, bgc = bg)
   }
 
-  xtype <- get_geom_type(x)
-  if (xtype == "LINE") {
-    plot(st_geometry(x), col = mycols, lwd = lwd, add = TRUE)
+  if (geom_type == "LINE") {
+    plot(st_geometry(x), col = cols, lwd = lwd, add = TRUE)
     leg(
       type = "typo",
       pos = leg_pos,
@@ -92,12 +75,8 @@ typo <- function(x,
       size = leg_size
     )
   }
-  if (xtype == "POLYGON") {
-    border <- go(border, opt = "highlight")[[1]]
-    plot(st_geometry(x),
-      col = mycols, border = border,
-      lwd = lwd, add = TRUE
-    )
+  if (geom_type == "POLYGON") {
+    plot(st_geometry(x), col = cols, border = border, lwd = lwd, add = TRUE)
     leg(
       type = "typo",
       pos = leg_pos,
@@ -119,31 +98,44 @@ typo <- function(x,
       adj = leg_adj
     )
   }
-  if (xtype == "POINT") {
-    border <- go(border, "background")[[1]]
-    if (pch %in% 21:25) {
-      mycolspt <- border
-    } else {
-      mycolspt <- mycols
-    }
-    mycolsptbg <- mycols
-    plot(st_geometry(x),
-      col = mycolspt, bg = mycolsptbg, cex = cex, pch = pch,
-      lwd = lwd, add = TRUE
-    )
+  if (geom_type == "POINT") {
+    cols <- get_point_cols(pch, cols, border)
+    plot(st_geometry(x), col = cols$col, bg = cols$bg, cex = cex, pch = pch, lwd = lwd, add = TRUE)
     n <- length(val_order)
     leg(
       type = "symb",
-      pos = leg_pos, val = val_order, title = leg_title,
+      pos = leg_pos,
+      val = val_order,
+      title = leg_title,
       title_cex = leg_title_cex,
-      val_cex = leg_val_cex, col_na = col_na, no_data = no_data,
+      val_cex = leg_val_cex,
+      col_na = col_na,
+      no_data = no_data,
       no_data_txt = leg_no_data,
-      frame = leg_frame, border = rep(border, n), pal = pal, lwd = lwd,
-      cex = rep(cex, n), pch = rep(pch, n), cex_na = cex,
-      pch_na = pch, bg = leg_bg, fg = leg_fg, adj = leg_adj,
-      size = leg_size, frame_border = leg_frame_border
+      frame = leg_frame,
+      border = rep(border, n),
+      pal = pal,
+      lwd = lwd,
+      cex = rep(cex, n),
+      pch = rep(pch, n),
+      cex_na = cex,
+      pch_na = pch,
+      bg = leg_bg,
+      fg = leg_fg,
+      adj = leg_adj,
+      size = leg_size,
+      frame_border = leg_frame_border
     )
   }
 
-  return(invisible(x))
+  return(invisible(NULL))
+}
+
+
+length_arg <- function(x){
+  if(missing(x)){
+    return(NULL)
+  } else {
+    return(x[[1]])
+  }
 }

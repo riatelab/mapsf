@@ -195,19 +195,14 @@ plot_symbols <- function(symbol, dots, sizes, mycols, border, lwd, inches) {
 }
 
 
-check_order <- function(val_order, mod) {
-  if (missing(val_order)) {
-    val_order <- sort(mod)
-  }
-  return(val_order)
-}
-
-
 get_modalities <- function(x, val_order) {
   mod <- unique(x)
   mod <- mod[!is.na(mod)]
   # check val_order vs mod values
-  val_order <- check_order(val_order, mod)
+  if (missing(val_order) || is.null(val_order)) {
+    val_order <- sort(mod)
+  }
+  return(val_order)
 }
 
 get_col_typo <- function(x, pal, val_order) {
