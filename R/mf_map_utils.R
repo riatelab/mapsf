@@ -468,3 +468,125 @@ get_leg_title <- function(leg_title, var){
   }
   return(leg_title)
 }
+
+
+prop_data_cleaning <- function(x = x, var = var) {
+  lx <- nrow(x)
+
+  # remove NAs and 0 values
+  x <- x[!is.na(x = x[[var]]), ]
+  lxna <- nrow(x)
+
+  x <- x[x[[var]] != 0, ]
+  lx0 <- nrow(x)
+
+  x <- x[is.finite(x[[var]]), ]
+  lxinf <- nrow(x)
+
+
+  nna <- lx - lxna
+  nn0 <- lx - nna - lx0
+  nni <- lx - nna - nn0 - lxinf
+
+  if (nna > 0) {
+    if (nna == 1) {
+      message("1 'NA' value is not plotted on the map.")
+    } else {
+      message(paste0(nna, " 'NA' values are not plotted on the map."))
+    }
+  }
+  if (nn0 > 0) {
+    if (nn0 == 1) {
+      message("1 '0' value is not plotted on the map.")
+    } else {
+      message(paste0(nn0, " '0' values are not plotted on the map."))
+    }
+  }
+  if (nni > 0) {
+    if (nni == 1) {
+      message("1 'Infinite' value is not plotted on the map.")
+    } else {
+      message(paste0(nni, " 'Infinite' values are not plotted on the map."))
+    }
+  }
+  if (nrow(x) == 0) {
+    stop("Nothing is plotted on the map.", call. = FALSE)
+  }
+  if (min(x[[var]]) < 0) {
+    message("Negative values have been transformed into positive values.")
+    x[[var]] <- abs(x[[var]])
+  }
+  x <- x[order(x[[var]], decreasing = TRUE), ]
+  return(x)
+}
+
+
+get_val_max <- function(x, var, val_max){
+  if (is.null(val_max)) {
+    val_max <- max(x[[var]])
+  }
+  return(val_max)
+}
+
+prop_leg_values <- function(x){
+  val <- seq(sqrt(min(x)), sqrt(max(x)), length.out = 4)
+  val <- val * val
+  return(val)
+}
+
+
+# adjust sizes for val_max & size_max use
+adjust_size <- function(x, var, sizes, val_max, border, col, inches){
+  col <- rep(col, nrow(x))
+  border <- border[[1]]
+  size_max <- max(sizes)
+
+  if (inches <= size_max) {
+    inches <- size_max
+  } else {
+    col <- c(NA, col)
+    border <- c(NA, rep(border, nrow(x)))
+    x <- rbind(x[1, ], x)
+    x[1, var] <- val_max
+    sizes <- c(inches, sizes)
+  }
+
+  x <- cbind(x, sizes, col, border)
+
+  return(list(x = x, inches = inches))
+}
+
+plot_prop_symb <- function(symbol, x, lwd, inches) {
+  switch(symbol,
+         circle = {
+           symbols(
+             x = x[, 1],
+             y = x[, 2],
+             circles = x$sizes,
+             bg = x$col,
+             fg = x$border,
+             lwd = lwd,
+             add = TRUE,
+             inches = inches,
+             asp = 1
+           )
+         },
+         square = {
+           symbols(
+             x = x[, 1],
+             y = x[, 2],
+             squares = x$sizes,
+             bg = x$col,
+             fg = x$border,
+             lwd = lwd,
+             add = TRUE,
+             inches = inches * 2,
+             asp = 1
+           )
+         }
+  )
+}
+
+sf_to_coords <- function(x){
+  cbind(st_coordinates(x), st_set_geometry(x, NULL))
+}

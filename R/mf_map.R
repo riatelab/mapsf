@@ -668,7 +668,7 @@ mf_map <- function(x,
   # enabling pipe without side effect
   argx$x <- eval(x)
 
-  if (type %in% c("base")){
+  if (type %in% c("base", "prop")){
     def_arg <- default_values(type, geom_type)
     argx <- modifyList(def_arg, argx)
     argx$geom_type <- geom_type

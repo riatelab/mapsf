@@ -1,70 +1,57 @@
 prop <- function(x,
                  var,
-                 inches = 0.3,
+                 inches,
                  val_max,
-                 lwd_max = 20,
-                 symbol = "circle",
+                 lwd_max,
+                 symbol,
                  col,
-                 alpha = NULL,
+                 alpha,
                  border,
-                 lwd = .7,
+                 lwd,
                  extent = x,
                  bg,
-                 expandBB = rep(0, 4),
-                 leg_pos = "top",
-                 leg_title = var,
-                 leg_title_cex = .8,
-                 leg_val_cex = .6,
-                 leg_val_rnd = 0,
-                 leg_val_dec = ".",
-                 leg_val_big = "",
-                 leg_frame = FALSE,
+                 expandBB,
+                 leg_pos,
+                 leg_title,
+                 leg_title_cex,
+                 leg_val_cex,
+                 leg_val_rnd,
+                 leg_val_dec,
+                 leg_val_big,
+                 leg_frame,
                  leg_frame_border,
-                 leg_horiz = FALSE,
-                 leg_adj = c(0, 0),
+                 leg_horiz,
+                 leg_adj,
                  leg_fg,
                  leg_bg,
-                 leg_size = 1,
-                 add) {
-  # default
+                 leg_size,
+                 add,
+                 geom_type) {
   op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
   on.exit(par(op), add = TRUE)
 
-  bgc <- go(bg, "background")
-  col <- go(col, "highlight")
-  border <- go(border, "background")
-  leg_fg <- go(leg_fg, "highlight")
-  leg_bg <- go(leg_bg, "foreground")
-  leg_frame_border <- go(leg_frame_border, "foreground")
+  col <- get_hex_pal(col, alpha)
+  x <- prop_data_cleaning(x, var)
+  val_max <- get_val_max(x, var, val_max)
 
-  border <- border[[1]]
-
-  if (!is.null(alpha)) {
-    col <- get_hex_pal(col, alpha)
+  if (add == FALSE) {
+    mf_ini(x, expandBB = expandBB, extent = extent, bgc = bg)
   }
 
-  xtype <- get_geom_type(x)
-  # linestring special case
-  if (xtype == "LINE") {
-    xl <- x[!is.na(x[[var]]), ]
-    if (!missing(val_max)) {
-      maxval <- val_max
-    } else {
-      maxval <- max(xl[[var]])
-    }
-    xl$lwd <- xl[[var]] * lwd_max / maxval
-    if (add == FALSE) {
-      mf_ini(x, expandBB = expandBB, extent = extent, bgc = bgc)
-    }
-    op2 <- par(lend = 1)
-    mf_map(xl, lwd = xl$lwd, add = TRUE, col = col)
+  if (geom_type == "LINE") {
+    op_line <- par(lend = 1)
+    on.exit(par(op_line), add = TRUE)
 
-    val <- seq(min(xl[[var]]), max(xl[[var]]), length.out = 4)
+    x$lwd <- x[[var]] * lwd_max / val_max
+    leg_values <- seq(min(x[[var]]), max(x[[var]]), length.out = 4)
+
+    mf_map(x, lwd = x$lwd, add = TRUE, col = col)
+
     leg(
       type = "prop_line",
       pos = leg_pos,
-      val = val,
-      lwd = max(xl$lwd),
+      val = leg_values,
+      lwd = max(x$lwd),
       col = col,
       title = leg_title,
       title_cex = leg_title_cex,
@@ -79,84 +66,68 @@ prop <- function(x,
       frame_border = leg_frame_border,
       size = leg_size
     )
-
-    par(op2)
-
-    return(invisible(x))
   }
+  if (geom_type == "POINT") {
+    x <- sf_to_coords(x)
 
+    # get sizes in inches
+    sizes <- get_size(
+      var = x[[var]],
+      inches = inches,
+      val_max = val_max,
+      symbol = symbol
+    )
 
-  # check merge and order
-  dots <- create_dots(x = x, var = var)
+    # values for legend
+    leg_values <- prop_leg_values(x[[var]])
+    leg_size_max <- max(sizes)
 
-  # default col
-  mycols <- rep(col, nrow(dots))
+    # adjust sizes for val_max & size_max use
+    # by creating a larger transparent circle if needed
+    pts <- adjust_size(
+      x = x,
+      var = var,
+      sizes = sizes,
+      border = border,
+      col = col,
+      inches = inches,
+      val_max = val_max
+    )
 
-  # Default max value
-  if (missing(val_max)) {
-    val_max <- max(dots[[var]])
+    # Plot the symbols
+    plot_prop_symb(
+      symbol = symbol,
+      x = pts$x,
+      lwd = lwd,
+      inches = pts$inches
+    )
+
+    # Plot the legend
+    leg(
+      type = "prop",
+      pos = leg_pos,
+      val = leg_values,
+      title = leg_title,
+      symbol = symbol,
+      inches = leg_size_max,
+      col = col,
+      title_cex = leg_title_cex,
+      val_cex = leg_val_cex,
+      val_rnd = leg_val_rnd,
+      val_dec = leg_val_dec,
+      val_big = leg_val_big,
+      horiz = leg_horiz,
+      frame = leg_frame,
+      border = border,
+      lwd = lwd,
+      adj = leg_adj,
+      bg = leg_bg,
+      fg = leg_fg,
+      self_adjust = TRUE,
+      mar = getOption("mapsf.mar"),
+      frame_border = leg_frame_border,
+      size = leg_size
+    )
   }
-
-  # get sizes
-  sizes <- get_size(
-    var = dots[[var]], inches = inches,
-    val_max = val_max, symbol = symbol
-  )
-
-  # size and values for legend, hollow circle (fixmax case)
-  size_max <- max(sizes)
-  val <- seq(sqrt(min(dots[[var]])), sqrt(max(dots[[var]])), length.out = 4)
-  val <- val * val
-
-  if (inches <= size_max) {
-    inches <- size_max
-    borders <- border
-  } else {
-    mycols <- c(NA, mycols)
-    borders <- c(NA, rep(border, nrow(dots)))
-    dots <- rbind(dots[1, ], dots)
-    dots[1, var] <- val_max
-    sizes <- c(inches, sizes)
-  }
-
-  # empty plot if needed
-  if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bgc = bgc)
-  }
-
-  # Plot the symbols
-  plot_symbols(
-    symbol = symbol, dots = dots, sizes = xinch(sizes),
-    mycols = mycols, border = borders, lwd = lwd,
-    inches = inches
-  )
-
-  # symbols size
-  leg(
-    type = "prop",
-    pos = leg_pos,
-    val = val,
-    title = leg_title,
-    symbol = symbol,
-    inches = size_max,
-    col = col,
-    title_cex = leg_title_cex,
-    val_cex = leg_val_cex,
-    val_rnd = leg_val_rnd,
-    val_dec = leg_val_dec,
-    val_big = leg_val_big,
-    horiz = leg_horiz,
-    frame = leg_frame,
-    border = border,
-    lwd = lwd,
-    adj = leg_adj,
-    bg = leg_bg,
-    fg = leg_fg,
-    self_adjust = TRUE,
-    mar = getOption("mapsf.mar"),
-    frame_border = leg_frame_border,
-    size = leg_size
-  )
-
-  return(invisible(x))
+  return(invisible(NULL))
 }
