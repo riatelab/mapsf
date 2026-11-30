@@ -37,7 +37,8 @@ coloration
 'quantile', 'equal', 'msd', 'ckmeans' (natural breaks), 'Q6' or
 'geom' (see Details)}
 
-\item{nbreaks}{number of classes.}
+\item{nbreaks}{number of classes. A number of classes
+is automatically computed with \link{nclass.Sturges} when \code{nbreaks="auto"}.}
 
 \item{pal}{a set of colors or a palette name (see Details)}
 
@@ -173,6 +174,8 @@ symbols categories, the second one to the choropleth coloration.
 \item{breaks}{
 It can be either a numeric vector with the actual breaks, or a
 classification method name.
+Breaks are left-closed: breaks defined by \code{c(2, 5, 10, 15, 20)}
+will be mapped as [2 - 5[, [5 - 10[, [10 - 15[, [15 - 20].
 See \link{mf_get_breaks} for details on available methods.
 }
 \item{pal}{

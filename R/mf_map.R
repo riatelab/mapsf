@@ -36,7 +36,8 @@
 #' @param breaks break values or classification method name such as
 #' 'quantile', 'equal', 'msd', 'ckmeans' (natural breaks), 'Q6' or
 #' 'geom' (see Details)
-#' @param nbreaks number of classes.
+#' @param nbreaks number of classes. A number of classes
+#' is automatically computed with [nclass.Sturges] when `nbreaks="auto"`.
 #' @param pal a set of colors or a palette name (see Details)
 #' @param alpha `col` or `pal` opacity, in the range \[0,1\] (0 means
 #' transparent and 1 means opaque). Default is set to 1.
@@ -121,6 +122,8 @@
 #' \item{breaks}{
 #' It can be either a numeric vector with the actual breaks, or a
 #' classification method name.
+#' Breaks are left-closed: breaks defined by `c(2, 5, 10, 15, 20)`
+#' will be mapped as [2 - 5[, [5 - 10[, [10 - 15[, \[15 - 20].
 #' See [mf_get_breaks] for details on available methods.
 #' }
 #' \item{pal}{

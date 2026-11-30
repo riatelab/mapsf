@@ -2,27 +2,25 @@
 #' @name mf_get_breaks
 #' @description A function to classify continuous variables.
 #'
-#' This function is a wrapper for
-#' \code{\link[classInt:classIntervals]{classIntervals}}
-#' with some additional methods.
+#' This function is a wrapper for [classIntervals] with some additional methods.
 #'
 #' @param x a vector of numeric values. NA and Inf values are not used in the
 #' classification.
-#' @param nbreaks a number of classes
+#' @param nbreaks a number of classes. A number of classes
+#' is automatically computed with [nclass.Sturges] when `nbreaks="auto"`.
 #' @param breaks a classification method; the main methods are "quantile",
 #' "equal", "msd", "ckmeans" (natural breaks), "Q6" and "geom".
 #' See Details for the full list.
 #' @param k number of standard deviation for "msd" method (see Details)
 #' @param central creation of a central class for "msd" method (see Details)
-#' @param ... further arguments
-#' of \code{\link[classInt:classIntervals]{classIntervals}}
-#' @seealso \link[classInt:classIntervals]{classIntervals}
+#' @param ... further arguments of [classIntervals]
+#' @seealso [classIntervals]
 #' @details
 #'
 #' ## `classInt` methods
 #' "fixed", "sd", "equal", "pretty", "quantile", "kmeans", "hclust", "bclust",
 #' "fisher", "dpih", "headtails", "maximum", and "box"
-#' are \code{\link[classInt:classIntervals]{classIntervals}}
+#' are [classIntervals]
 #' methods. You may need to pass additional arguments for some of them.
 #'
 #' ## Natural breaks method
@@ -47,14 +45,13 @@
 #' ## Other methods
 #' The "msd" method is based on the **mean** and the **standard deviation**
 #' of a numeric vector.
-#' The \code{nbreaks} parameter is not relevant, use \code{k} and
-#' \code{central} instead. \code{k} indicates
-#' the extent of each class in share of standard deviation.
-#' If \code{central=TRUE} then
-#' the mean value is the center of a class else the mean is a break value.\cr\cr
-#' The "q6" method uses the following \code{\link[stats:quantile]{quantile}}
+#' The `nbreaks` parameter is not relevant, use `k` and `central` instead.
+#' `k` indicates the extent of each class in share of standard deviation.
+#' If `central=TRUE` then the mean value is the center of a class else the
+#' mean is a break value.\cr\cr
+#' The "q6" method uses the following [quantile][stats::quantile]
 #' probabilities: 0, 0.05, 0.275, 0.5, 0.725, 0.95, 1.\cr\cr
-#' The "Q6" method uses the following \code{\link[stats:quantile]{quantile}}
+#' The "Q6" method uses the following [quantile][stats::quantile]
 #' probabilities: 0, 0.05, 0.25, 0.5, 0.75, 0.95, 1.\cr\cr
 #' The "geom" method is based on a geometric progression along
 #' the variable values, all values must be strictly greater than zero.\cr\cr
@@ -64,7 +61,7 @@
 #'
 #' ## Class boundaries
 #' Breaks defined by a numeric vector or a classification method are
-#' left-closed: breaks defined by \code{c(2, 5, 10, 15, 20)}
+#' left-closed: breaks defined by `c(2, 5, 10, 15, 20)`
 #' will be mapped as [2 - 5[, [5 - 10[, [10 - 15[, \[15 - 20].
 #'
 #' @examples
@@ -72,7 +69,7 @@
 #' mf_get_breaks(x = mtq$MED, nbreaks = 6, breaks = "quantile")
 #' @return A numeric vector of breaks
 #' @export
-mf_get_breaks <- function(x, nbreaks, breaks, k = 1, central = FALSE, ...) {
+mf_get_breaks <- function(x, nbreaks = "auto", breaks, k = 1, central = FALSE, ...) {
   if (is.numeric(breaks)) {
     intervals <- sort(breaks)
     return(intervals)
@@ -85,8 +82,8 @@ mf_get_breaks <- function(x, nbreaks, breaks, k = 1, central = FALSE, ...) {
   ckavailable <- requireNamespace("Ckmeans.1d.dp", quietly = TRUE)
 
   # default number of classes
-  if (missing(nbreaks)) {
-    nbreaks <- round(1 + 3.3 * log10(length(x)), 0)
+  if (missing(nbreaks) || nbreaks == "auto") {
+    nbreaks <- grDevices::nclass.Sturges(x)
   }
 
   if (breaks == "jenks") {

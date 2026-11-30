@@ -3,7 +3,7 @@
 #' @importFrom s2 s2_buffer_cells as_s2_geography s2_intersection
 #' @importFrom maplegend leg leg_comp leg_draw
 #' @importFrom grDevices colorRampPalette dev.list png svg hcl.colors
-#' @importFrom grDevices recordGraphics hcl.pals dev.size xy.coords col2rgb rgb
+#'   nclass.Sturges recordGraphics hcl.pals dev.size xy.coords col2rgb rgb
 #' @importFrom stats aggregate median na.omit quantile runif sd bw.SJ density
 #' @importFrom sf st_polygon st_multilinestring st_multipolygon st_buffer
 #' @importFrom sf st_coordinates st_buffer st_geometry st_crs st_bbox st_as_sf

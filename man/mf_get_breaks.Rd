@@ -4,13 +4,14 @@
 \alias{mf_get_breaks}
 \title{Get class intervals}
 \usage{
-mf_get_breaks(x, nbreaks, breaks, k = 1, central = FALSE, ...)
+mf_get_breaks(x, nbreaks = "auto", breaks, k = 1, central = FALSE, ...)
 }
 \arguments{
 \item{x}{a vector of numeric values. NA and Inf values are not used in the
 classification.}
 
-\item{nbreaks}{a number of classes}
+\item{nbreaks}{a number of classes. A number of classes
+is automatically computed with \link{nclass.Sturges} when \code{nbreaks="auto"}.}
 
 \item{breaks}{a classification method; the main methods are "quantile",
 "equal", "msd", "ckmeans" (natural breaks), "Q6" and "geom".
@@ -20,8 +21,7 @@ See Details for the full list.}
 
 \item{central}{creation of a central class for "msd" method (see Details)}
 
-\item{...}{further arguments
-of \code{\link[classInt:classIntervals]{classIntervals}}}
+\item{...}{further arguments of \link[classInt:classIntervals]{classIntervals}}
 }
 \value{
 A numeric vector of breaks
@@ -29,16 +29,14 @@ A numeric vector of breaks
 \description{
 A function to classify continuous variables.
 
-This function is a wrapper for
-\code{\link[classInt:classIntervals]{classIntervals}}
-with some additional methods.
+This function is a wrapper for \link[classInt:classIntervals]{classIntervals} with some additional methods.
 }
 \details{
 \subsection{\code{classInt} methods}{
 
 "fixed", "sd", "equal", "pretty", "quantile", "kmeans", "hclust", "bclust",
 "fisher", "dpih", "headtails", "maximum", and "box"
-are \code{\link[classInt:classIntervals]{classIntervals}}
+are \link[classInt:classIntervals]{classIntervals}
 methods. You may need to pass additional arguments for some of them.
 }
 
@@ -68,14 +66,13 @@ of data points and the number of classes.
 
 The "msd" method is based on the \strong{mean} and the \strong{standard deviation}
 of a numeric vector.
-The \code{nbreaks} parameter is not relevant, use \code{k} and
-\code{central} instead. \code{k} indicates
-the extent of each class in share of standard deviation.
-If \code{central=TRUE} then
-the mean value is the center of a class else the mean is a break value.\cr\cr
-The "q6" method uses the following \code{\link[stats:quantile]{quantile}}
+The \code{nbreaks} parameter is not relevant, use \code{k} and \code{central} instead.
+\code{k} indicates the extent of each class in share of standard deviation.
+If \code{central=TRUE} then the mean value is the center of a class else the
+mean is a break value.\cr\cr
+The "q6" method uses the following \link[stats:quantile]{quantile}
 probabilities: 0, 0.05, 0.275, 0.5, 0.725, 0.95, 1.\cr\cr
-The "Q6" method uses the following \code{\link[stats:quantile]{quantile}}
+The "Q6" method uses the following \link[stats:quantile]{quantile}
 probabilities: 0, 0.05, 0.25, 0.5, 0.75, 0.95, 1.\cr\cr
 The "geom" method is based on a geometric progression along
 the variable values, all values must be strictly greater than zero.\cr\cr
