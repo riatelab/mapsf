@@ -59,13 +59,8 @@ get_alpha <- function(alpha) {
 }
 
 
-get_col_vec <- function(x, breaks, pal, jen = FALSE) {
-  if (jen) {
-    itv <- apply(array(apply(outer(x, breaks, ">"), 1, sum)), 1, max, 1)
-  } else {
-    itv <- findInterval(x, breaks, all.inside = FALSE, rightmost.closed = TRUE)
-  }
-
+get_col_vec <- function(x, breaks, pal) {
+  itv <- findInterval(x, breaks, all.inside = FALSE, rightmost.closed = TRUE)
   lb <- length(breaks)
   nout <- sum(itv %in% c(0, lb))
   if (nout > 0) {

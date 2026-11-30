@@ -50,18 +50,13 @@ symb_choro <- function(x, var,
   var2 <- var[2]
   var1 <- var[1]
 
-  # jenks
-  jen <- FALSE
-  if (any(breaks %in% "jenks")) {
-    jen <- TRUE
-  }
   # get the breaks
   breaks <- mf_get_breaks(x = x[[var2]], nbreaks = nbreaks, breaks = breaks)
   nbreaks <- length(breaks) - 1
   # get the cols
   pal <- get_the_pal(pal = pal, nbreaks = nbreaks, alpha = alpha, rev = !rev)
   # get the color vector
-  mycols <- get_col_vec(x = x[[var2]], breaks = breaks, pal = pal, jen = jen)
+  mycols <- get_col_vec(x = x[[var2]], breaks = breaks, pal = pal)
 
   no_data <- c(FALSE, FALSE)
   if (max(is.na(mycols)) == 1) {

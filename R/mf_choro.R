@@ -41,19 +41,13 @@ choro <- function(x, var,
   leg_bg <- go(leg_bg, "foreground")
   leg_frame_border <- go(leg_frame_border, "foreground")
 
-  # jenks
-  jen <- FALSE
-  if (any(breaks %in% "jenks")) {
-    jen <- TRUE
-  }
-
   # get the breaks
   breaks <- mf_get_breaks(x = x[[var]], nbreaks = nbreaks, breaks = breaks)
   nbreaks <- length(breaks) - 1
   # get the cols
   pal <- get_the_pal(pal = pal, nbreaks = nbreaks, alpha = alpha, rev = !rev)
   # get the color vector
-  mycols <- get_col_vec(x = x[[var]], breaks = breaks, pal = pal, jen = jen)
+  mycols <- get_col_vec(x = x[[var]], breaks = breaks, pal = pal)
 
   no_data <- FALSE
   if (max(is.na(mycols)) == 1) {

@@ -181,7 +181,7 @@ mf_distr <- function(x, nbins, bw, breaks, pal, alpha = 1, rev = FALSE,
       pal = pal, nbreaks = length(breaks) - 1, alpha = alpha,
       rev = !rev
     )
-    mycols <- get_col_vec(x = x, breaks = breaks, pal = pal, jen = FALSE)
+    mycols <- get_col_vec(x = x, breaks = breaks, pal = pal)
     points(
       x = x,
       y = pts_y,

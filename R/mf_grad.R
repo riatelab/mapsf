@@ -45,11 +45,7 @@ grad <- function(x,
   # data prep
   x <- x[!is.na(x = x[[var]]), ]
   x <- x[order(x[[var]], decreasing = TRUE), ]
-  # jenks
-  jen <- FALSE
-  if (any(breaks %in% "jenks")) {
-    jen <- TRUE
-  }
+
   breaks <- mf_get_breaks(x = x[[var]], nbreaks = nbreaks, breaks = breaks)
   nbreaks <- length(breaks) - 1
 
@@ -66,7 +62,7 @@ grad <- function(x,
       )
     }
     mylwd <- get_col_vec(
-      x = x[[var]], breaks = breaks, pal = lwd, jen = jen
+      x = x[[var]], breaks = breaks, pal = lwd
     )
 
     if (add == FALSE) {
@@ -110,7 +106,7 @@ grad <- function(x,
     )
   }
   mycex <- get_col_vec(
-    x = x[[var]], breaks = breaks, pal = cex, jen = jen
+    x = x[[var]], breaks = breaks, pal = cex
   )
   # color mgmt
   pch <- pch[1]

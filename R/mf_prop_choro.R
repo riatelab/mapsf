@@ -50,11 +50,6 @@ prop_choro <- function(x,
   # check merge and order
   dots <- create_dots(x = x, var = var1)
 
-  # jenks
-  jen <- FALSE
-  if (any(breaks %in% "jenks")) {
-    jen <- TRUE
-  }
   # get the breaks
   breaks <- mf_get_breaks(
     x = dots[[var2]], nbreaks = nbreaks,
@@ -64,7 +59,7 @@ prop_choro <- function(x,
   # get the cols
   pal <- get_the_pal(pal = pal, nbreaks = nbreaks, alpha = alpha, rev = !rev)
   # get the color vector
-  mycols <- get_col_vec(x = dots[[var2]], breaks = breaks, pal = pal, jen = jen)
+  mycols <- get_col_vec(x = dots[[var2]], breaks = breaks, pal = pal)
 
   no_data <- FALSE
   if (max(is.na(mycols)) == 1) {
