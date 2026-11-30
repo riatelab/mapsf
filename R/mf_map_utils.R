@@ -11,12 +11,6 @@ test2args <- function(x) {
   return(x)
 }
 
-#' Title
-#'
-#' @param pal pal
-#' @param nbreaks nbreaks
-#' @param alpha alpha
-#' @noRd
 get_the_pal <- function(pal, nbreaks, alpha, rev = TRUE) {
   if (length(pal) == 1) {
     if (is.function(pal)) {
@@ -29,33 +23,20 @@ get_the_pal <- function(pal, nbreaks, alpha, rev = TRUE) {
   } else {
     cols <- pal[1:nbreaks]
   }
-  if (!is.null(alpha)) {
-    cols <- get_hex_pal(cols, alpha)
-  }
-
+  cols <- get_hex_pal(cols, alpha)
   return(cols)
 }
 
 get_hex_pal <- function(pal, alpha) {
-  pal <- col2rgb(pal, alpha = FALSE)
-  ffun <- function(x) {
-    rgb(pal[1, x],
-      pal[2, x],
-      pal[3, x],
-      maxColorValue = 255
-    )
+  if (!is.null(alpha)) {
+    pal <- col2rgb(pal, alpha = FALSE)
+    alpha <- sprintf("%02X", as.integer(255.999 * max(min(alpha, 1), 0)))
+    ffun <- function(x) {
+      rgb(pal[1, x], pal[2, x], pal[3, x], maxColorValue = 255)
+    }
+    return(paste0(sapply(seq_len(ncol(pal)), ffun), alpha))
   }
-  paste0(sapply(seq_len(ncol(pal)), ffun), get_alpha(alpha))
-}
-
-get_alpha <- function(alpha) {
-  if (alpha < 0) {
-    alpha <- 0
-  }
-  if (alpha > 1) {
-    alpha <- 1
-  }
-  sprintf("%02X", as.integer(255.999 * alpha))
+  return(pal)
 }
 
 
@@ -454,7 +435,8 @@ default_add <- function(add, type){
   return(add)
 }
 
-geom_preparation <- function(x, type, geom_type){
+geom_preparation <- function(x, type){
+  geom_type <- get_geom_type(x)
 
   if (geom_type %in% c("LINE") && type %in% c("prop_choro", "symb_choro", "symb")){
     stop("This map type is not available for lines.", call. = FALSE)
@@ -468,3 +450,14 @@ geom_preparation <- function(x, type, geom_type){
 
 }
 
+
+
+get_point_cols <- function(pch, col, border){
+  if (pch %in% 21:25) {
+    pt_col <- border
+  } else {
+    pt_col <- col
+  }
+  pt_bg <- col
+  return(list(col = pt_col, bg = pt_bg))
+}

@@ -648,9 +648,9 @@ mf_map <- function(x,
 
   input_validation(x, var, type)
 
-  geom_type <- get_geom_type(x)
+  x <- geom_preparation(x, type)
 
-  x <- geom_preparation(x, type, geom_type)
+  geom_type <- get_geom_type(x)
 
   add <- default_add(add, type)
 
@@ -666,6 +666,12 @@ mf_map <- function(x,
 
   # enabling pipe without side effect
   argx$x <- eval(x)
+
+  if (type %in% c("base")){
+    def_arg <- default_values(type, geom_type)
+    argx <- modifyList(def_arg, argx)
+    argx$geom_type <- geom_type
+  }
 
   do.call(what = get(type), argx, envir = parent.frame())
 
