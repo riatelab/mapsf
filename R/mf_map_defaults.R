@@ -319,7 +319,7 @@ default_values <- function(type, geom_type){
     if (geom_type == "LINE") {
       dv <- list(
         val_max = NULL,
-        pal = getOption("pal_quali"),
+        pal = getOption("mapsf.pal_quali"),
         alpha = NULL,
         rev = FALSE,
         val_order = NULL,
@@ -352,7 +352,7 @@ default_values <- function(type, geom_type){
         inches = 0.3,
         val_max = NULL,
         symbol = "circle",
-        pal = getOption("pal_quali"),
+        pal = getOption("mapsf.pal_quali"),
         alpha = NULL,
         rev = FALSE,
         val_order = NULL,
