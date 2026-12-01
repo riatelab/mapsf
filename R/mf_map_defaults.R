@@ -279,6 +279,44 @@ default_values <- function(type, geom_type){
       )
     }
   }
-
+  if (type == "prop_choro"){
+    if(geom_type == "POINT"){
+      dv <- list(
+        inches = 0.3,
+        val_max = NULL,
+        symbol = "circle",
+        pal = getOption("mapsf.pal_seq"),
+        alpha = NULL,
+        rev = FALSE,
+        breaks = "quantile",
+        nbreaks = "auto",
+        border = getOption("mapsf.background"),
+        lwd = .7,
+        col_na = "white",
+        extent = NULL,
+        bg = getOption("mapsf.background"),
+        expandBB = rep(0, 4),
+        leg_pos = "auto",
+        leg_title = "auto",
+        leg_title_cex = .8,
+        leg_val_cex = .6,
+        leg_val_rnd = c(0, 2),
+        leg_val_dec = ".",
+        leg_val_big = "",
+        leg_no_data = "No data",
+        leg_frame = FALSE,
+        leg_frame_border = getOption("mapsf.foreground"),
+        leg_horiz = c(FALSE, FALSE),
+        leg_adj = c(0, 0),
+        leg_fg = getOption("mapsf.highlight"),
+        leg_bg = getOption("mapsf.foreground"),
+        leg_size = 1,
+        add = NULL
+      )
+     }
+   }
   return(dv)
 }
+
+
+

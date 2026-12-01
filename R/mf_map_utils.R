@@ -532,7 +532,10 @@ prop_leg_values <- function(x){
 
 # adjust sizes for val_max & size_max use
 adjust_size <- function(x, var, sizes, val_max, border, col, inches){
-  col <- rep(col, nrow(x))
+  if(length(col) != nrow(x)){
+    col <- rep(col, nrow(x))
+  }
+
   border <- border[[1]]
   size_max <- max(sizes)
 

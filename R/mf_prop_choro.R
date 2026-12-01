@@ -29,97 +29,83 @@ prop_choro <- function(x,
                        leg_fg,
                        leg_bg,
                        leg_size = 1,
-                       leg_box_border,
-                       leg_box_cex = c(1, 1),
-                       add) {
+                       add,
+                       geom_type) {
   # default
   op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
   on.exit(par(op), add = TRUE)
 
-  bgc <- go(bg, "background")
-  pal <- go(pal, "pal_seq")
-  leg_box_border <- go(leg_box_border, "highlight")
-  leg_fg <- go(leg_fg, "highlight")
-  leg_bg <- go(leg_bg, "foreground")
-  leg_frame_border <- go(leg_frame_border, "foreground")
-  border <- go(border, "background")
-  border <- border[[1]]
+  border <- length_arg(border)
 
-  var2 <- var[2]
   var1 <- var[1]
-  # check merge and order
-  dots <- create_dots(x = x, var = var1)
+  var2 <- var[2]
+
+  # data cleaning
+  x <- prop_data_cleaning(x, var1)
+  val_max <- get_val_max(x, var1, val_max)
 
   # get the breaks
-  breaks <- mf_get_breaks(
-    x = dots[[var2]], nbreaks = nbreaks,
-    breaks = breaks
-  )
+  breaks <- mf_get_breaks(x = x[[var2]], nbreaks = nbreaks, breaks = breaks)
   nbreaks <- length(breaks) - 1
-  # get the cols
+  # get the color palette
   pal <- get_the_pal(pal = pal, nbreaks = nbreaks, alpha = alpha, rev = !rev)
   # get the color vector
-  mycols <- get_col_vec(x = dots[[var2]], breaks = breaks, pal = pal)
+  cols <- get_col_vec(x = x[[var2]], breaks = breaks, pal = pal)
+  ## NA mgmt
+  no_data <- ifelse(any(is.na(cols)), TRUE, FALSE)
+  cols[is.na(cols)] <- col_na
 
-  no_data <- FALSE
-  if (max(is.na(mycols)) == 1) {
-    no_data <- TRUE
-  }
-  mycols[is.na(mycols)] <- col_na
 
-  # Default max value
-  if (missing(val_max)) {
-    val_max <- max(dots[[var1]])
+  if (add == FALSE) {
+    mf_ini(x, expandBB = expandBB, extent = extent, bgc = bg)
   }
 
-  # get sizes
+  # sf to df
+  x <- sf_to_coords(x)
+  # get sizes in inches
   sizes <- get_size(
-    var = dots[[var1]], inches = inches,
-    val_max = val_max, symbol = symbol
+    var = x[[var1]],
+    inches = inches,
+    val_max = val_max,
+    symbol = symbol
   )
 
-  # size and values for legend, hollow circle (fixmax case)
-  size_max <- max(sizes)
-  val <- seq(sqrt(min(dots[[var1]])), sqrt(max(dots[[var1]])), length.out = 4)
-  val <- val * val
-  if (inches <= size_max) {
-    inches <- size_max
-    borders <- border
-  } else {
-    mycols <- c(NA, mycols)
-    borders <- c(NA, rep(border, nrow(dots)))
-    dots <- rbind(dots[1, ], dots)
-    dots[1, var1] <- val_max
-    sizes <- c(inches, sizes)
-  }
+  # values for legend
+  leg_values <- prop_leg_values(x[[var1]])
+  leg_size_max <- max(sizes)
 
-  # empty plot if needed
-  if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bgc = bgc)
-  }
+  # adjust sizes for val_max & size_max use
+  # by creating a larger transparent circle if needed
+  pts <- adjust_size(
+    x = x,
+    var = var1,
+    sizes = sizes,
+    border = border,
+    col = cols,
+    inches = inches,
+    val_max = val_max
+  )
 
   # Plot the symbols
-  plot_symbols(
-    symbol = symbol, dots = dots, sizes = xinch(sizes),
-    mycols = mycols, border = borders, lwd = lwd,
-    inches = inches
+  plot_prop_symb(
+    symbol = symbol,
+    x = pts$x,
+    lwd = lwd,
+    inches = pts$inches
   )
 
   leg_pos <- defunct_leg(leg_pos)
-
-  ccol <- getOption("mapsf.foreground")
-
   leg_title <- test2args(leg_title)
   leg_val_rnd <- test2args(leg_val_rnd)
   leg_horiz <- test2args(leg_horiz)
 
   la1 <- list(
     type = "prop",
-    val = val,
+    val = leg_values,
     title = leg_title[1],
     symbol = symbol,
-    inches = size_max,
-    col = ccol,
+    inches = leg_size_max,
+    col = getOption("mapsf.foreground"),
     val_rnd = leg_val_rnd[1],
     val_dec = leg_val_dec,
     val_big = leg_val_big,
@@ -146,11 +132,18 @@ prop_choro <- function(x,
     border = border
   )
   lg <- do.call(leg_comp, la2)
-  leg_draw(lg,
-    pos = leg_pos, bg = leg_bg, fg = leg_fg, size = leg_size,
-    frame = leg_frame, title_cex = leg_title_cex,
-    val_cex = leg_val_cex, mar = getOption("mapsf.mar"),
-    adj = leg_adj, frame_border = leg_frame_border
+  leg_draw(
+    lg,
+    pos = leg_pos,
+    bg = leg_bg,
+    fg = leg_fg,
+    size = leg_size,
+    frame = leg_frame,
+    title_cex = leg_title_cex,
+    val_cex = leg_val_cex,
+    mar = getOption("mapsf.mar"),
+    adj = leg_adj,
+    frame_border = leg_frame_border
   )
   return(invisible(x))
 }
