@@ -37,10 +37,11 @@ typo <- function(x,
   border <- length_arg(border)
 
   # get modalities
-  val_order <- get_modalities(x = x[[var]], val_order = val_order  )
+  val_order <- get_modalities(x = x[[var]], val_order = val_order)
   # get the color palette
   pal <- get_the_pal(
-    pal = pal, nbreaks = length(val_order), alpha = alpha, rev = !rev)
+    pal = pal, nbreaks = length(val_order), alpha = alpha, rev = !rev
+  )
   # get the color vector
   cols <- get_col_typo(x = x[[var]], pal = pal, val_order = val_order)
   ## NA mgmt
@@ -99,8 +100,10 @@ typo <- function(x,
   }
   if (geom_type == "POINT") {
     cols <- get_point_cols(pch, cols, border)
-    plot(st_geometry(x), col = cols$col, bg = cols$bg,
-         cex = cex, pch = pch, lwd = lwd, add = TRUE)
+    plot(st_geometry(x),
+      col = cols$col, bg = cols$bg,
+      cex = cex, pch = pch, lwd = lwd, add = TRUE
+    )
     n <- length(val_order)
     leg(
       type = "symb",
@@ -130,4 +133,3 @@ typo <- function(x,
 
   return(invisible(NULL))
 }
-

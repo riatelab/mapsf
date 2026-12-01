@@ -171,7 +171,7 @@ mf_legend <- function(type,
   args$fg <- go(fg, "highlight")
   args$frame_border <- go(frame_border, "foreground")
 
-  if(type == "choro_histo"){
+  if (type == "choro_histo") {
     la1 <- list(
       type = "choro",
       val = val$breaks,
@@ -203,16 +203,14 @@ mf_legend <- function(type,
     )
     lg <- do.call(leg_comp, la2)
     leg_draw(lg,
-             pos = pos, bg = args$bg, fg = args$fg, size = size,
-             frame = frame, title_cex = title_cex,
-             val_cex = val_cex, mar = args$mar,
-             adj = adj, frame_border = args$frame_border
+      pos = pos, bg = args$bg, fg = args$fg, size = size,
+      frame = frame, title_cex = title_cex,
+      val_cex = val_cex, mar = args$mar,
+      adj = adj, frame_border = args$frame_border
     )
 
     return(invisible(NULL))
   } else {
-
-
     args[[1]] <- quote(maplegend::leg)
     r <- eval.parent(args)
     return(invisible(r))

@@ -1,5 +1,5 @@
 mf_ini <- function(x, expandBB = rep(0, 4), extent = NULL, bgc) {
-  if(is.null(extent)){
+  if (is.null(extent)) {
     extent <- x
   }
   if (inherits(x, "SpatRaster")) {

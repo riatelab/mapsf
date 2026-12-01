@@ -25,7 +25,6 @@ symb <- function(x, var,
                  leg_bg,
                  leg_size = 1,
                  add) {
-
   # default
   op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
   on.exit(par(op), add = TRUE)

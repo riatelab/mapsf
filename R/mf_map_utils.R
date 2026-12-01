@@ -274,10 +274,13 @@ get_geom_type <- function(x) {
   levels(type) <- a
   type <- as.character(unique(type))
   if (length(type) > 1 || type %in% "other") {
-    stop(paste0("mapsf support the following geometry types:\n",
-                "(MULTI)POINT, (MULTI)LINESTRING and (MULTI)POLYGON.\n",
-                "sf::st_cast() and sf::st_collection_extract() can help ",
-                "building sf objects with a consistent geometry type."),
+    stop(
+      paste0(
+        "mapsf support the following geometry types:\n",
+        "(MULTI)POINT, (MULTI)LINESTRING and (MULTI)POLYGON.\n",
+        "sf::st_cast() and sf::st_collection_extract() can help ",
+        "building sf objects with a consistent geometry type."
+      ),
       call. = FALSE
     )
   }
@@ -359,8 +362,7 @@ get_leg_pos <- function(x, leg_pos) {
 
 
 
-input_validation <- function(x, var, type){
-
+input_validation <- function(x, var, type) {
   # Valid x
   cl <- inherits(x = x, what = c("sf", "sfc", "sfg"), which = TRUE) != 0
   if (!any(cl)) {
@@ -402,38 +404,39 @@ input_validation <- function(x, var, type){
   return(NULL)
 }
 
-default_add <- function(add, type){
+default_add <- function(add, type) {
   # add mgmgt, set default add, do not add if no device is launch
   if (missing(add)) {
     add <- switch(type,
-                  base = FALSE,
-                  choro = FALSE,
-                  typo = FALSE,
-                  symb = TRUE,
-                  prop = TRUE,
-                  grad = TRUE,
-                  prop_choro = TRUE,
-                  prop_typo = TRUE,
-                  symb_choro = TRUE
+      base = FALSE,
+      choro = FALSE,
+      typo = FALSE,
+      symb = TRUE,
+      prop = TRUE,
+      grad = TRUE,
+      prop_choro = TRUE,
+      prop_typo = TRUE,
+      symb_choro = TRUE
     )
 
     if (is.null(dev.list())) {
       add <- FALSE
     }
   } else {
-    if(is.null(dev.list()) && isTRUE(add)) {
+    if (is.null(dev.list()) && isTRUE(add)) {
       stop("No geographic layer has been mapped yet. Use add=FALSE.",
-           call. = FALSE)
+        call. = FALSE
+      )
     }
   }
 
   return(add)
 }
 
-geom_preparation <- function(x, type){
+geom_preparation <- function(x, type) {
   geom_type <- get_geom_type(x)
 
-  if (geom_type %in% c("LINE") && type %in% c("prop_choro", "symb_choro", "symb")){
+  if (geom_type %in% c("LINE") && type %in% c("prop_choro", "symb_choro", "symb")) {
     stop("This map type is not available for lines.", call. = FALSE)
   }
 
@@ -442,12 +445,10 @@ geom_preparation <- function(x, type){
   }
 
   return(x)
-
 }
 
 
-
-get_point_cols <- function(pch, col, border){
+get_point_cols <- function(pch, col, border) {
   if (pch %in% 21:25) {
     pt_col <- border
   } else {
@@ -457,8 +458,8 @@ get_point_cols <- function(pch, col, border){
   return(list(col = pt_col, bg = pt_bg))
 }
 
-get_leg_title <- function(leg_title, var){
-  if (length(leg_title) %in% 1:2 && "auto" %in% leg_title){
+get_leg_title <- function(leg_title, var) {
+  if (length(leg_title) %in% 1:2 && "auto" %in% leg_title) {
     return(var)
   }
   return(leg_title)
@@ -516,22 +517,22 @@ prop_data_cleaning <- function(x = x, var = var) {
 }
 
 
-get_val_max <- function(x, var, val_max){
+get_val_max <- function(x, var, val_max) {
   if (is.null(val_max)) {
     val_max <- max(x[[var]])
   }
   return(val_max)
 }
 
-prop_leg_values <- function(x){
+prop_leg_values <- function(x) {
   val <- seq(sqrt(min(x)), sqrt(max(x)), length.out = 4)
   val <- val * val
   return(val)
 }
 
 
-length_arg <- function(x){
-  if(missing(x)){
+length_arg <- function(x) {
+  if (missing(x)) {
     return(NULL)
   } else {
     return(x[[1]])
@@ -539,8 +540,8 @@ length_arg <- function(x){
 }
 
 # adjust sizes for val_max & size_max use
-adjust_size <- function(x, var, sizes, val_max, border, col, inches){
-  if(length(col) != nrow(x)){
+adjust_size <- function(x, var, sizes, val_max, border, col, inches) {
+  if (length(col) != nrow(x)) {
     col <- rep(col, nrow(x))
   }
 
@@ -563,35 +564,35 @@ adjust_size <- function(x, var, sizes, val_max, border, col, inches){
 
 plot_prop_symb <- function(symbol, x, lwd, inches) {
   switch(symbol,
-         circle = {
-           symbols(
-             x = x[, 1],
-             y = x[, 2],
-             circles = x$sizes,
-             bg = x$col,
-             fg = x$border,
-             lwd = lwd,
-             add = TRUE,
-             inches = inches,
-             asp = 1
-           )
-         },
-         square = {
-           symbols(
-             x = x[, 1],
-             y = x[, 2],
-             squares = x$sizes,
-             bg = x$col,
-             fg = x$border,
-             lwd = lwd,
-             add = TRUE,
-             inches = inches * 2,
-             asp = 1
-           )
-         }
+    circle = {
+      symbols(
+        x = x[, 1],
+        y = x[, 2],
+        circles = x$sizes,
+        bg = x$col,
+        fg = x$border,
+        lwd = lwd,
+        add = TRUE,
+        inches = inches,
+        asp = 1
+      )
+    },
+    square = {
+      symbols(
+        x = x[, 1],
+        y = x[, 2],
+        squares = x$sizes,
+        bg = x$col,
+        fg = x$border,
+        lwd = lwd,
+        add = TRUE,
+        inches = inches * 2,
+        asp = 1
+      )
+    }
   )
 }
 
-sf_to_coords <- function(x){
+sf_to_coords <- function(x) {
   cbind(st_coordinates(x), st_set_geometry(x, NULL))
 }

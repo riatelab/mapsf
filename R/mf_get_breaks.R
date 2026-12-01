@@ -69,7 +69,8 @@
 #' mf_get_breaks(x = mtq$MED, nbreaks = 6, breaks = "quantile")
 #' @return A numeric vector of breaks
 #' @export
-mf_get_breaks <- function(x, nbreaks = "auto", breaks, k = 1, central = FALSE, ...) {
+mf_get_breaks <- function(x, nbreaks = "auto", breaks, k = 1,
+                          central = FALSE, ...) {
   if (is.numeric(breaks)) {
     intervals <- sort(breaks)
     return(intervals)

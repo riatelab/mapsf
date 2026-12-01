@@ -1,9 +1,9 @@
-default_values <- function(type, geom_type){
-  if (type == "base"){
-    if(geom_type == "POINT"){
+default_values <- function(type, geom_type) {
+  if (type == "base") {
+    if (geom_type == "POINT") {
       dv <- list(
-        col = getOption('mapsf.highlight'),
-        border = getOption('mapsf.foreground'),
+        col = getOption("mapsf.highlight"),
+        border = getOption("mapsf.foreground"),
         alpha = NULL,
         cex = 1,
         pch = 20,
@@ -14,9 +14,9 @@ default_values <- function(type, geom_type){
         expandBB = rep(0, 4)
       )
     }
-    if(geom_type == "LINE"){
+    if (geom_type == "LINE") {
       dv <- list(
-        col = getOption('mapsf.highlight'),
+        col = getOption("mapsf.highlight"),
         alpha = NULL,
         lwd = .7,
         lty = 1,
@@ -26,10 +26,10 @@ default_values <- function(type, geom_type){
         expandBB = rep(0, 4)
       )
     }
-    if(geom_type == "POLYGON"){
+    if (geom_type == "POLYGON") {
       dv <- list(
-        col = getOption('mapsf.foreground'),
-        border = getOption('mapsf.highlight'),
+        col = getOption("mapsf.foreground"),
+        border = getOption("mapsf.highlight"),
         alpha = NULL,
         lwd = .7,
         lty = 1,
@@ -40,8 +40,8 @@ default_values <- function(type, geom_type){
       )
     }
   }
-  if (type == "prop"){
-    if(geom_type == "POINT"){
+  if (type == "prop") {
+    if (geom_type == "POINT") {
       dv <- list(
         inches = 0.3,
         val_max = NULL,
@@ -70,7 +70,7 @@ default_values <- function(type, geom_type){
         add = NULL
       )
     }
-    if(geom_type == "LINE"){
+    if (geom_type == "LINE") {
       dv <- list(
         val_max = NULL,
         lwd_max = 20,
@@ -96,8 +96,8 @@ default_values <- function(type, geom_type){
       )
     }
   }
-  if (type == "choro"){
-    if(geom_type == "POINT"){
+  if (type == "choro") {
+    if (geom_type == "POINT") {
       dv <- list(
         pal = getOption("mapsf.pal_seq"),
         alpha = NULL,
@@ -131,7 +131,7 @@ default_values <- function(type, geom_type){
         add = NULL
       )
     }
-    if(geom_type == "LINE"){
+    if (geom_type == "LINE") {
       dv <- list(
         pal = getOption("mapsf.pal_seq"),
         alpha = NULL,
@@ -162,7 +162,7 @@ default_values <- function(type, geom_type){
         add = NULL
       )
     }
-    if(geom_type == "POLYGON"){
+    if (geom_type == "POLYGON") {
       dv <- list(
         pal = getOption("mapsf.pal_seq"),
         alpha = NULL,
@@ -196,8 +196,8 @@ default_values <- function(type, geom_type){
       )
     }
   }
-  if (type == "typo"){
-    if(geom_type == "POINT"){
+  if (type == "typo") {
+    if (geom_type == "POINT") {
       dv <- list(
         pal = getOption("mapsf.pal_quali"),
         alpha = NULL,
@@ -225,7 +225,7 @@ default_values <- function(type, geom_type){
         add = NULL
       )
     }
-    if(geom_type == "LINE"){
+    if (geom_type == "LINE") {
       dv <- list(
         pal = getOption("mapsf.pal_quali"),
         alpha = NULL,
@@ -250,7 +250,7 @@ default_values <- function(type, geom_type){
         add = NULL
       )
     }
-    if(geom_type == "POLYGON"){
+    if (geom_type == "POLYGON") {
       dv <- list(
         pal = getOption("mapsf.pal_quali"),
         alpha = NULL,
@@ -279,8 +279,8 @@ default_values <- function(type, geom_type){
       )
     }
   }
-  if (type == "prop_choro"){
-    if(geom_type == "POINT"){
+  if (type == "prop_choro") {
+    if (geom_type == "POINT") {
       dv <- list(
         inches = 0.3,
         val_max = NULL,
@@ -315,7 +315,7 @@ default_values <- function(type, geom_type){
       )
     }
   }
-  if (type == "prop_typo"){
+  if (type == "prop_typo") {
     if (geom_type == "LINE") {
       dv <- list(
         val_max = NULL,
@@ -360,7 +360,7 @@ default_values <- function(type, geom_type){
         lwd = .7,
         col_na = "white",
         extent = NULL,
-        bg  = getOption("mapsf.background"),
+        bg = getOption("mapsf.background"),
         expandBB = rep(0, 4),
         leg_pos = "auto",
         leg_title = "auto",
@@ -384,6 +384,3 @@ default_values <- function(type, geom_type){
   }
   return(dv)
 }
-
-
-

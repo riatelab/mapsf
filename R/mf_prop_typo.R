@@ -47,7 +47,7 @@ prop_typo <- function(x, var,
   val_max <- get_val_max(x, var1, val_max)
 
   # get modalities
-  val_order <- get_modalities(x = x[[var2]], val_order = val_order  )
+  val_order <- get_modalities(x = x[[var2]], val_order = val_order)
   # get the color palette
   pal <- get_the_pal(pal = pal, nbreaks = length(val_order), alpha = alpha, rev = !rev)
   # get the color vector
@@ -112,7 +112,7 @@ prop_typo <- function(x, var,
     )
   }
 
-  if (geom_type == "POINT"){
+  if (geom_type == "POINT") {
     # sf to df
     x <- sf_to_coords(x)
     # get sizes in inches

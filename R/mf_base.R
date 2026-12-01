@@ -48,6 +48,3 @@ base <- function(x,
 
   return(invisible(x))
 }
-
-
-
