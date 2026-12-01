@@ -1,40 +1,45 @@
 prop_choro <- function(x,
                        var,
-                       inches = 0.3,
+                       inches,
                        val_max,
-                       symbol = "circle",
+                       symbol,
                        pal,
-                       alpha = NULL,
-                       rev = FALSE,
-                       breaks = "quantile",
+                       alpha,
+                       rev,
+                       breaks,
                        nbreaks,
                        border,
-                       lwd = .7,
-                       col_na = "white",
-                       extent = x,
+                       lwd,
+                       col_na,
+                       extent,
                        bg,
-                       expandBB = rep(0, 4),
-                       leg_pos = "top",
-                       leg_title = var,
-                       leg_title_cex = .8,
-                       leg_val_cex = .6,
-                       leg_val_rnd = c(0, 2),
-                       leg_val_dec = ".",
-                       leg_val_big = "",
-                       leg_no_data = "No data",
-                       leg_frame = FALSE,
+                       expandBB,
+                       leg_pos,
+                       leg_title,
+                       leg_title_cex,
+                       leg_val_cex,
+                       leg_val_rnd,
+                       leg_val_dec,
+                       leg_val_big,
+                       leg_no_data,
+                       leg_frame,
                        leg_frame_border,
-                       leg_horiz = c(FALSE, FALSE),
-                       leg_adj = c(0, 0),
+                       leg_horiz,
+                       leg_adj,
                        leg_fg,
                        leg_bg,
-                       leg_size = 1,
+                       leg_size,
                        add,
                        geom_type) {
   # default
   op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
   on.exit(par(op), add = TRUE)
 
+
+  leg_pos <- defunct_leg(leg_pos)
+  leg_title <- test2args(leg_title)
+  leg_val_rnd <- test2args(leg_val_rnd)
+  leg_horiz <- test2args(leg_horiz)
   border <- length_arg(border)
 
   var1 <- var[1]
@@ -93,11 +98,6 @@ prop_choro <- function(x,
     lwd = lwd,
     inches = pts$inches
   )
-
-  leg_pos <- defunct_leg(leg_pos)
-  leg_title <- test2args(leg_title)
-  leg_val_rnd <- test2args(leg_val_rnd)
-  leg_horiz <- test2args(leg_horiz)
 
   la1 <- list(
     type = "prop",

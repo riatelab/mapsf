@@ -30,6 +30,7 @@ prop <- function(x,
   op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
   on.exit(par(op), add = TRUE)
 
+  border <- length_arg(border)
   col <- get_hex_pal(col, alpha)
   x <- prop_data_cleaning(x, var)
   val_max <- get_val_max(x, var, val_max)

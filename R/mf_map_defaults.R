@@ -124,7 +124,7 @@ default_values <- function(type, geom_type){
         leg_horiz = FALSE,
         leg_adj = c(0, 0),
         leg_size = 1,
-        leg_box_cex = c(.75, .85),
+        leg_box_cex = c(1, 1),
         leg_fg = getOption("mapsf.highlight"),
         leg_bg = getOption("mapsf.foreground"),
         leg_frame_border = getOption("mapsf.foreground"),
@@ -313,8 +313,75 @@ default_values <- function(type, geom_type){
         leg_size = 1,
         add = NULL
       )
-     }
-   }
+    }
+  }
+  if (type == "prop_typo"){
+    if (geom_type == "LINE") {
+      dv <- list(
+        val_max = NULL,
+        pal = getOption("pal_quali"),
+        alpha = NULL,
+        rev = FALSE,
+        val_order = NULL,
+        lwd_max = 15,
+        col_na = "white",
+        extent = NULL,
+        bg = getOption("mapsf.background"),
+        expandBB = rep(0, 4),
+        leg_pos = "auto",
+        leg_title = "auto",
+        leg_title_cex = .8,
+        leg_val_cex = .6,
+        leg_val_rnd = 0,
+        leg_val_dec = ".",
+        leg_val_big = "",
+        leg_no_data = "No data",
+        leg_frame = FALSE,
+        leg_frame_border = getOption("mapsf.foreground"),
+        leg_horiz = FALSE,
+        leg_adj = c(0, 0),
+        leg_fg = getOption("mapsf.highlight"),
+        leg_bg = getOption("mapsf.foreground"),
+        leg_size = 1,
+        leg_box_cex = c(1, 1),
+        add = NULL
+      )
+    }
+    if (geom_type == "POINT") {
+      dv <- list(
+        inches = 0.3,
+        val_max = NULL,
+        symbol = "circle",
+        pal = getOption("pal_quali"),
+        alpha = NULL,
+        rev = FALSE,
+        val_order = NULL,
+        border = getOption("mapsf.background"),
+        lwd = .7,
+        col_na = "white",
+        extent = NULL,
+        bg  = getOption("mapsf.background"),
+        expandBB = rep(0, 4),
+        leg_pos = "auto",
+        leg_title = "auto",
+        leg_title_cex = .8,
+        leg_val_cex = .6,
+        leg_val_rnd = 0,
+        leg_val_dec = ".",
+        leg_val_big = "",
+        leg_no_data = "No data",
+        leg_frame = FALSE,
+        leg_frame_border = getOption("mapsf.foreground"),
+        leg_horiz = FALSE,
+        leg_adj = c(0, 0),
+        leg_fg = getOption("mapsf.highlight"),
+        leg_bg = getOption("mapsf.foreground"),
+        leg_size = 1,
+        leg_box_cex = c(1, 1),
+        add = NULL
+      )
+    }
+  }
   return(dv)
 }
 

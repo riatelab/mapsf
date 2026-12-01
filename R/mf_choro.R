@@ -35,6 +35,8 @@ choro <- function(x, var,
   op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
   on.exit(par(op), add = TRUE)
 
+  border <- length_arg(border)
+
   # get the breaks
   breaks <- mf_get_breaks(x = x[[var]], nbreaks = nbreaks, breaks = breaks)
   nbreaks <- length(breaks) - 1
@@ -140,7 +142,7 @@ choro <- function(x, var,
       bg = leg_bg,
       fg = leg_fg,
       size = leg_size,
-      box_cex = leg_box_cex,
+      box_cex = leg_box_cex * c(.75, .85),
       frame_border = leg_frame_border,
       adj = leg_adj
     )
