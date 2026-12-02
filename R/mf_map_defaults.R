@@ -1,4 +1,14 @@
-default_values <- function(type, geom_type) {
+#' @title Get mf_map default values
+#' @description The list of relevant arguments and their default values for
+#' each map type and geometry type is displayed by this function.
+#' @param type map type (see [mf_map])
+#' @param geom_type geometry type. One of "POINT", "LINE" or "POLYGON"
+#' @returns A named list of the relevant arguments and their default values is
+#' returned.
+#' @export
+#' @examples
+#' mf_get_defaults("base", "POINT")
+mf_get_defaults <- function(type, geom_type) {
   if (type == "base") {
     if (geom_type == "POINT") {
       dv <- list(

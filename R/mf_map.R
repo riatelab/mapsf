@@ -674,7 +674,7 @@ mf_map <- function(x,
   argx$x <- eval(x)
 
   if (type %in% c("base", "prop", "choro", "typo", "prop_choro", "prop_typo")) {
-    def_arg <- default_values(type, geom_type)
+    def_arg <- mf_get_defaults(type, geom_type)
     argx <- modifyList(def_arg, argx)
     argx$geom_type <- geom_type
   }
