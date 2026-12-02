@@ -28,10 +28,10 @@ mf_shadow <- function(x, col, cex = 1, add = FALSE, extent = x, bg,
   }
   op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
   on.exit(par(op), add = TRUE)
-  bgc <- go(bg, "background")
+  bg <- go(bg, "background")
 
   if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bgc = bgc)
+    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
   }
   col <- go(col, "highlight")
   xyi <- xyinch(1)

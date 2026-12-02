@@ -27,8 +27,6 @@ prop <- function(x,
                  leg_size,
                  add,
                  geom_type) {
-  op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
-  on.exit(par(op), add = TRUE)
 
   border <- length_arg(border)
   col <- get_hex_pal(col, alpha)
@@ -36,7 +34,7 @@ prop <- function(x,
   val_max <- get_val_max(x, var, val_max)
 
   if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bgc = bg)
+    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
   }
 
   if (geom_type == "LINE") {

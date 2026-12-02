@@ -31,9 +31,6 @@ choro <- function(x, var,
                   leg_frame_border,
                   add,
                   geom_type) {
-  # default
-  op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
-  on.exit(par(op), add = TRUE)
 
   border <- length_arg(border)
 
@@ -50,7 +47,7 @@ choro <- function(x, var,
 
 
   if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bgc = bg)
+    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
   }
 
   if (geom_type == "LINE") {

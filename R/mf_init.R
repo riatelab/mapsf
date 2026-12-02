@@ -1,4 +1,4 @@
-mf_ini <- function(x, expandBB = rep(0, 4), extent = NULL, bgc) {
+mf_ini <- function(x, expandBB = rep(0, 4), extent = NULL, bg) {
   if (is.null(extent)) {
     extent <- x
   }
@@ -19,7 +19,7 @@ mf_ini <- function(x, expandBB = rep(0, 4), extent = NULL, bgc) {
     st_crs(y) <- proj
     mf_ini(y,
       expandBB = c(rep(-.0399, 4)) + expandBB,
-      extent = extent, bgc = bgc
+      extent = extent, bg = bg
     )
     return(invisible(x))
   }
@@ -31,12 +31,8 @@ mf_ini <- function(x, expandBB = rep(0, 4), extent = NULL, bgc) {
     expandBB <- expandBB / (1 + 0.08)
   }
 
-  # margins mgmt
-  op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
-  on.exit(par(op), add = TRUE)
-
-  if (missing(bgc)) {
-    bgc <- getOption("mapsf.background")
+  if (missing(bg)) {
+    bg <- getOption("mapsf.background")
   }
 
   if (st_crs(x) != st_crs(extent)) {
@@ -60,10 +56,10 @@ mf_ini <- function(x, expandBB = rep(0, 4), extent = NULL, bgc) {
         pux[2],
         pux[4],
         border = NA,
-        col = bgc
+        col = bg
       )
     },
-    list = list(bgc = bgc),
+    list = list(bg = bg),
     env = getNamespace("mapsf")
   )
 

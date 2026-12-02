@@ -644,6 +644,9 @@ mf_map <- function(x,
                    leg_box_border,
                    leg_box_cex,
                    ...) {
+  op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
+  on.exit(par(op), add = TRUE)
+
   if (isTRUE(inherits(x, "SpatVector"))) {
     x <- st_as_sf(x)
   }

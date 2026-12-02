@@ -11,14 +11,11 @@ base <- function(x,
                  bg,
                  expandBB,
                  geom_type) {
-  # margins mgmt
-  op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
-  on.exit(par(op), add = TRUE)
 
   col <- get_hex_pal(col, alpha)
 
   if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bgc = bg)
+    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
   }
 
   if (geom_type == "LINE") {

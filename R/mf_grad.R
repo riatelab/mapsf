@@ -26,12 +26,10 @@ grad <- function(x,
                  leg_bg,
                  leg_frame_border,
                  add) {
-  # default
-  op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
-  on.exit(par(op), add = TRUE)
+
   xout <- x
 
-  bgc <- go(bg, "background")
+  bg <- go(bg, "background")
   col <- go(col, "highlight")
   border <- go(border, "background")
   leg_fg <- go(leg_fg, "highlight")
@@ -66,7 +64,7 @@ grad <- function(x,
     )
 
     if (add == FALSE) {
-      mf_ini(x, expandBB = expandBB, extent = extent, bgc = bgc)
+      mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
     }
     # map
     plot(st_geometry(x), col = col, lwd = mylwd, add = TRUE)
@@ -116,7 +114,7 @@ grad <- function(x,
 
 
   if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bgc = bgc)
+    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
   }
   # display
   plot(st_geometry(x),

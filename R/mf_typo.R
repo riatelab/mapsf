@@ -27,9 +27,6 @@ typo <- function(x,
                  leg_bg,
                  add,
                  geom_type) {
-  # default
-  op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
-  on.exit(par(op), add = TRUE)
 
   lwd <- length_arg(lwd)
   cex <- length_arg(cex)
@@ -49,7 +46,7 @@ typo <- function(x,
   cols[is.na(cols)] <- col_na
 
   if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bgc = bg)
+    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
   }
 
   if (geom_type == "LINE") {

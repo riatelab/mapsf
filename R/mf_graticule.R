@@ -60,10 +60,10 @@ mf_graticule <- function(x,
                          extent = x,
                          bg,
                          add = TRUE) {
-  bgc <- go(bg, "background")
+  bg <- go(bg, "background")
 
   if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bgc = bgc)
+    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
   }
 
   col <- go(col, "highlight")

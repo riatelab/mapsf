@@ -33,11 +33,8 @@ symb_choro <- function(x, var,
                        leg_box_border,
                        leg_box_cex = c(1, 1),
                        add) {
-  # default
-  op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
-  on.exit(par(op), add = TRUE)
 
-  bgc <- go(bg, "background")
+  bg <- go(bg, "background")
   border <- go(border, "background")
   leg_box_border <- go(leg_box_border, "highlight")
   leg_fg <- go(leg_fg, "highlight")
@@ -116,7 +113,7 @@ symb_choro <- function(x, var,
   mycolsptbg <- mycols
 
   if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bgc = bgc)
+    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
   }
 
   plot(st_geometry(x),

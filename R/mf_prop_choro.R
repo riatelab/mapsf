@@ -31,11 +31,6 @@ prop_choro <- function(x,
                        leg_size,
                        add,
                        geom_type) {
-  # default
-  op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
-  on.exit(par(op), add = TRUE)
-
-
   leg_pos <- defunct_leg(leg_pos)
   leg_title <- test2args(leg_title)
   leg_val_rnd <- test2args(leg_val_rnd)
@@ -62,7 +57,7 @@ prop_choro <- function(x,
 
 
   if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bgc = bg)
+    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
   }
 
   # sf to df

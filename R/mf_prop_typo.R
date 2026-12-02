@@ -31,9 +31,6 @@ prop_typo <- function(x, var,
                       leg_box_cex = c(1, 1),
                       add,
                       geom_type) {
-  # default
-  op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
-  on.exit(par(op), add = TRUE)
 
   border <- length_arg(border)
   leg_pos <- defunct_leg(leg_pos)
@@ -57,7 +54,7 @@ prop_typo <- function(x, var,
   cols[is.na(cols)] <- col_na
 
   if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bgc = bg)
+    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
   }
 
   # linestring special case
