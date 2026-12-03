@@ -51,7 +51,7 @@ mf_get_defaults <- function(type, geom_type) {
     }
   }
   if (type == "prop") {
-    if (geom_type == "POINT") {
+    if (geom_type %in% c("POINT", "POLYGON")) {
       dv <- list(
         inches = 0.3,
         val_max = NULL,
@@ -290,7 +290,7 @@ mf_get_defaults <- function(type, geom_type) {
     }
   }
   if (type == "prop_choro") {
-    if (geom_type == "POINT") {
+    if (geom_type %in% c("POINT", "POLYGON")) {
       dv <- list(
         inches = 0.3,
         val_max = NULL,
@@ -323,6 +323,9 @@ mf_get_defaults <- function(type, geom_type) {
         leg_size = 1,
         add = NULL
       )
+    }
+    if (geom_type == "LINE"){
+      stop("This map type is not available for lines.", call. = FALSE)
     }
   }
   if (type == "prop_typo") {
@@ -357,7 +360,7 @@ mf_get_defaults <- function(type, geom_type) {
         add = NULL
       )
     }
-    if (geom_type == "POINT") {
+    if (geom_type %in% c("POINT", "POLYGON")) {
       dv <- list(
         inches = 0.3,
         val_max = NULL,
