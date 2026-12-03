@@ -596,3 +596,42 @@ plot_prop_symb <- function(symbol, x, lwd, inches) {
 sf_to_coords <- function(x) {
   cbind(st_coordinates(x), st_set_geometry(x, NULL))
 }
+
+
+check_length <- function(x, y, min, max, rep, varname) {
+  if (is.null(x)) {
+    x <- seq(min, max, length.out = y)
+  }
+  if (length(x) != y) {
+    if (isTRUE(rep)) {
+      message(
+        paste0(
+          "The length of ",
+          varname[1],
+          " does not match the number of ",
+          varname[2],
+          ". The first ",
+          varname[1],
+          " value is used for all",
+          " ",
+          varname[2],
+          "."
+        )
+      )
+      x <- rep(x[1], y)
+    } else {
+      stop(
+        paste0(
+          "The length of ",
+          varname[1],
+          " does not match the number of ",
+          varname[2],
+          "."
+        ),
+        call. = FALSE
+      )
+    }
+    print("kk")
+  }
+  return(x)
+}

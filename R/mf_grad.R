@@ -1,74 +1,50 @@
 grad <- function(x,
                  var,
-                 breaks = "quantile",
-                 nbreaks = 3,
+                 breaks,
+                 nbreaks,
                  col,
-                 alpha = NULL,
+                 alpha,
                  border,
-                 pch = 21,
+                 pch,
                  cex,
                  lwd,
-                 extent = x,
+                 extent,
                  bg,
-                 expandBB = rep(0, 4),
-                 leg_pos = "top",
-                 leg_title = var,
-                 leg_title_cex = .8,
-                 leg_val_cex = .6,
-                 leg_val_rnd = 0,
-                 leg_val_dec = ".",
-                 leg_val_big = "",
-                 leg_frame = FALSE,
-                 leg_adj = c(0, 0),
-                 leg_size = 1,
-                 leg_box_cex = c(1, 1),
+                 expandBB,
+                 leg_pos,
+                 leg_title,
+                 leg_title_cex,
+                 leg_val_cex,
+                 leg_val_rnd,
+                 leg_val_dec,
+                 leg_val_big,
+                 leg_frame,
+                 leg_adj,
+                 leg_size,
+                 leg_box_cex,
                  leg_fg,
                  leg_bg,
                  leg_frame_border,
-                 add) {
+                 add,
+                 geom_type) {
 
-  xout <- x
-
-  bg <- go(bg, "background")
-  col <- go(col, "highlight")
-  border <- go(border, "background")
-  leg_fg <- go(leg_fg, "highlight")
-  leg_bg <- go(leg_bg, "foreground")
-  leg_frame_border <- go(leg_frame_border, "foreground")
-
-  if (!is.null(alpha)) {
-    col <- get_hex_pal(col, alpha)
-  }
-
-  # data prep
-  x <- x[!is.na(x = x[[var]]), ]
-  x <- x[order(x[[var]], decreasing = TRUE), ]
-
+  col <- get_hex_pal(col, alpha)
+  col <- length_arg(col)
+  x <- prop_data_cleaning(x, var)
   breaks <- mf_get_breaks(x = x[[var]], nbreaks = nbreaks, breaks = breaks)
   nbreaks <- length(breaks) - 1
 
-  xtype <- get_geom_type(x)
+  if (add == FALSE) {
+    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
+  }
 
-  if (xtype == "LINE") {
-    # lwd mgmt
-    if (missing(lwd)) {
-      lwd <- seq(1, 4, length.out = nbreaks)
-    }
-    if (length(lwd) != nbreaks) {
-      stop("The length of lwd does not match the number of breaks.",
-        call. = FALSE
-      )
-    }
-    mylwd <- get_col_vec(
-      x = x[[var]], breaks = breaks, pal = lwd
+  if (geom_type == "LINE") {
+    lwd <- check_length(
+      x = lwd, y = nbreaks, min = 1, max = 4,
+      rep = FALSE, varname = c("lwd", "breaks")
     )
-
-    if (add == FALSE) {
-      mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
-    }
-    # map
-    plot(st_geometry(x), col = col, lwd = mylwd, add = TRUE)
-    # legend
+    lwds <- get_col_vec(x = x[[var]], breaks = breaks, pal = lwd)
+    plot(st_geometry(x), col = col, lwd = lwds, add = TRUE)
     leg(
       type = "grad_line",
       pos = leg_pos,
@@ -89,60 +65,51 @@ grad <- function(x,
       frame_border = leg_frame_border,
       adj = leg_adj
     )
-    return(invisible(xout))
   }
 
-  if (missing(lwd)) lwd <- .7
-
-  # cex mgmt
-  if (missing(cex)) {
-    cex <- seq(1, 4, length.out = nbreaks)
-  }
-  if (length(cex) != nbreaks) {
-    stop("The length of cex does not match the number of breaks.",
-      call. = FALSE
+  if (geom_type == "POINT"){
+    cex <- check_length(
+      x = cex, y = nbreaks, min = 1, max = 4,
+      rep = FALSE, varname = c("cex", "breaks")
     )
-  }
-  mycex <- get_col_vec(
-    x = x[[var]], breaks = breaks, pal = cex
-  )
-  # color mgmt
-  pch <- pch[1]
-  mycolspt <- col[1]
-  if (pch %in% 21:25) mycolspt <- border
-  mycolsptbg <- col[1]
+    cexs <- get_col_vec(x = x[[var]], breaks = breaks, pal = cex)
 
+    # color mgmt
+    pch <- length_arg(pch)
+    cols <- get_point_cols(pch, col, border)
 
-  if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
+    if (add == FALSE) {
+      mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
+    }
+    # display
+    plot(
+      st_geometry(x),
+      col = cols$col, bg = cols$bg, cex = cexs, pch = pch,
+      lwd = lwd, add = TRUE
+    )
+    # legend
+    bks <- get_val_rnd(breaks, leg_val_rnd, leg_val_dec, leg_val_big)
+    lb <- length(bks)
+    lab <- paste0(bks[1:(lb - 1)], rep(" - ", lb - 1), bks[2:lb])
+    leg(
+      type = "symb",
+      pos = leg_pos,
+      val = rev(lab),
+      title = leg_title,
+      title_cex = leg_title_cex,
+      val_cex = leg_val_cex,
+      frame = leg_frame,
+      border = rep(border, length(lab)),
+      pal = col,
+      lwd = lwd,
+      cex = rev(cex),
+      pch = rep(pch, lb - 1),
+      bg = leg_bg,
+      fg = leg_fg,
+      size = leg_size,
+      frame_border = leg_frame_border,
+      adj = leg_adj
+    )
+    return(invisible(NULL))
   }
-  # display
-  plot(st_geometry(x),
-    col = mycolspt, bg = mycolsptbg, cex = mycex, pch = pch,
-    lwd = lwd, add = TRUE
-  )
-  # legend
-  bks <- get_val_rnd(breaks, leg_val_rnd, leg_val_dec, leg_val_big)
-  lb <- length(bks)
-  lab <- paste0(bks[1:(lb - 1)], rep(" - ", lb - 1), bks[2:lb])
-  leg(
-    type = "symb",
-    pos = leg_pos,
-    val = rev(lab),
-    title = leg_title,
-    title_cex = leg_title_cex,
-    val_cex = leg_val_cex,
-    frame = leg_frame,
-    border = rep(border, length(lab)),
-    pal = col,
-    lwd = lwd,
-    cex = rev(cex),
-    pch = rep(pch, lb - 1),
-    bg = leg_bg,
-    fg = leg_fg,
-    size = leg_size,
-    frame_border = leg_frame_border,
-    adj = leg_adj
-  )
-  return(invisible(xout))
 }

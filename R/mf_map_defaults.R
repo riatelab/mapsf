@@ -395,5 +395,64 @@ mf_get_defaults <- function(type, geom_type) {
       )
     }
   }
+  if (type == "grad") {
+    if (geom_type == "LINE") {
+      dv <- list(
+        breaks = "quantile",
+        nbreaks = 3,
+        col = getOption("mapsf.highlight"),
+        alpha = NULL,
+        lwd = NULL,
+        extent = NULL,
+        bg = getOption("mapsf.background"),
+        expandBB = rep(0, 4),
+        leg_pos = "auto",
+        leg_title = "auto",
+        leg_title_cex = .8,
+        leg_val_cex = .6,
+        leg_val_rnd = 0,
+        leg_val_dec = ".",
+        leg_val_big = "",
+        leg_frame = FALSE,
+        leg_frame_border = getOption("mapsf.foreground"),
+        leg_adj = c(0, 0),
+        leg_size = 1,
+        leg_box_cex = c(1, 1),
+        leg_fg = getOption("mapsf.highlight"),
+        leg_bg = getOption("mapsf.foreground"),
+        add = NULL
+        )
+     }
+    if (geom_type %in% c("POINT", "POLYGON")) {
+      dv <- list(
+        breaks = "quantile",
+        nbreaks = 3,
+        col = getOption("mapsf.highlight"),
+        alpha = NULL,
+        border = getOption("mapsf.background"),
+        pch = 21,
+        cex = NULL,
+        lwd = .7,
+        extent = NULL,
+        bg = getOption("mapsf.background"),
+        expandBB = rep(0, 4),
+        leg_pos = "auto",
+        leg_title = "auto",
+        leg_title_cex = .8,
+        leg_val_cex = .6,
+        leg_val_rnd = 0,
+        leg_val_dec = ".",
+        leg_val_big = "",
+        leg_frame = FALSE,
+        leg_frame_border = getOption("mapsf.foreground"),
+        leg_adj = c(0, 0),
+        leg_size = 1,
+        leg_box_cex = c(1, 1),
+        leg_fg = getOption("mapsf.highlight"),
+        leg_bg = getOption("mapsf.foreground"),
+        add = NULL
+      )
+    }
+  }
   return(dv)
 }
