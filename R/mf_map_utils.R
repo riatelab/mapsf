@@ -63,73 +63,9 @@ get_col_vec <- function(x, breaks, pal) {
   return(colvec)
 }
 
-
-#' @name create_dots
-#' @title create_dots
-#' @description Create clean, sorted sf object with centroid coordinates from
-#' an sf object
-#' @param x x
-#' @param var var
-#' @return A sorted and cleaned sf object with centroid coordinates.
-#' @noRd
-create_dots <- function(x = x, var = var) {
-  # get centroid coords
-  x <- cbind(
-    st_coordinates(x),
-    x
-  )
-  lx <- nrow(x)
-  # remove NAs and 0 values
-  x <- x[!is.na(x = x[[var]]), ]
-  lxna <- nrow(x)
-  x <- x[x[[var]] != 0, ]
-  lx0 <- nrow(x)
-
-  x <- x[is.finite(x[[var]]), ]
-  lxinf <- nrow(x)
-
-
-  nna <- lx - lxna
-  nn0 <- lx - nna - lx0
-  nni <- lx - nna - nn0 - lxinf
-
-  if (nna > 0) {
-    if (nna == 1) {
-      message("1 'NA' value is not plotted on the map.")
-    } else {
-      message(paste0(nna, " 'NA' values are not plotted on the map."))
-    }
-  }
-  if (nn0 > 0) {
-    if (nn0 == 1) {
-      message("1 '0' value is not plotted on the map.")
-    } else {
-      message(paste0(nn0, " '0' values are not plotted on the map."))
-    }
-  }
-
-  if (nni > 0) {
-    if (nni == 1) {
-      message("1 'Infinite' value is not plotted on the map.")
-    } else {
-      message(paste0(nni, " 'Infinite' values are not plotted on the map."))
-    }
-  }
-
-  # check if there is something to plot
-  if (nrow(x) == 0) {
-    stop("Nothing is plotted on the map.", call. = FALSE)
-  }
-
-  # turn to positive values
-  if (min(x[[var]]) < 0) {
-    message("Negative values have been transformed into positive values.")
-    x[[var]] <- abs(x[[var]])
-  }
-
-  # Order the dots
-  x <- x[order(x[[var]], decreasing = TRUE), ]
-  return(x)
+get_vect_mod <- function(x, val, mod){
+  ref <- data.frame(mod = mod, val = val)
+  return(ref[match(x, ref[, 1]), 2])
 }
 
 
@@ -205,27 +141,8 @@ get_modalities <- function(x, val_order) {
   return(val_order)
 }
 
-get_col_typo <- function(x, pal, val_order) {
-  # get the colors
-  refcol <- data.frame(
-    mod = val_order,
-    col = pal,
-    stringsAsFactors = FALSE
-  )
-  mycols <- refcol[match(x, refcol[, 1]), 2]
-  mycols
-}
 
-get_sym_typo <- function(x, pch, val_order) {
-  # get the colors
-  refsym <- data.frame(
-    mod = val_order,
-    pch = pch,
-    stringsAsFactors = FALSE
-  )
-  mysym <- refsym[match(x, refsym[, 1]), 2]
-  mysym
-}
+
 
 
 

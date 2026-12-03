@@ -89,14 +89,14 @@ symb_choro <- function(x, var,
   }
 
   # get symbol list and association
-  mysym <- get_sym_typo(
-    x = x[[var1]], pch = pch,
-    val_order = val_order
+  mysym <- get_vect_mod(
+    x = x[[var1]], val = pch,
+    mod = val_order
   )
 
-  mycex <- get_sym_typo(
-    x = x[[var1]], pch = cex,
-    val_order = val_order
+  mycex <- get_vect_mod(
+    x = x[[var1]], val = cex,
+    mod = val_order
   )
 
   if (max(is.na(mysym)) == 1) {

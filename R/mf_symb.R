@@ -49,9 +49,9 @@ symb <- function(x, var,
     alpha = alpha, rev = !rev
   )
   # get color vector
-  mycols <- get_col_typo(
-    x = x[[var]], pal = pal,
-    val_order = val_order
+  mycols <- get_vect_mod(
+    x = x[[var]], val = pal,
+    mod = val_order
   )
 
   if (missing(pch)) {
@@ -77,16 +77,16 @@ symb <- function(x, var,
   }
 
   # get symbol vector
-  mysym <- get_sym_typo(
+  mysym <- get_vect_mod(
     x = x[[var]],
-    pch = pch,
-    val_order = val_order
+    val = pch,
+    mod = val_order
   )
   # get symbol vector
-  mycex <- get_sym_typo(
+  mycex <- get_vect_mod(
     x = x[[var]],
-    pch = cex,
-    val_order = val_order
+    val = cex,
+    mod = val_order
   )
 
   no_data <- FALSE

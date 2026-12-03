@@ -48,7 +48,7 @@ prop_typo <- function(x, var,
   # get the color palette
   pal <- get_the_pal(pal = pal, nbreaks = length(val_order), alpha = alpha, rev = !rev)
   # get the color vector
-  cols <- get_col_typo(x = x[[var2]], pal = pal, val_order = val_order)
+  cols <- get_vect_mod(x = x[[var2]], val = pal, mod = val_order)
   ## NA mgmt
   no_data <- ifelse(any(is.na(cols)), TRUE, FALSE)
   cols[is.na(cols)] <- col_na

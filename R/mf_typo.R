@@ -40,7 +40,7 @@ typo <- function(x,
     pal = pal, nbreaks = length(val_order), alpha = alpha, rev = !rev
   )
   # get the color vector
-  cols <- get_col_typo(x = x[[var]], pal = pal, val_order = val_order)
+  cols <- get_vect_mod(x = x[[var]], val = pal, mod = val_order)
   ## NA mgmt
   no_data <- ifelse(any(is.na(cols)), TRUE, FALSE)
   cols[is.na(cols)] <- col_na
