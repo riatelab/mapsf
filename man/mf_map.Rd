@@ -121,8 +121,8 @@ legend (see Details)}
 
 \item{leg_frame_border}{border color of the legend frame}
 
-\item{leg_horiz}{display the legend horizontally. It only applies to \emph{prop}
-and \emph{choro} map types (see Details)}
+\item{leg_horiz}{display the legend horizontally. It only applies to \emph{prop}*
+and *\emph{choro} map types (see Details)}
 
 \item{leg_adj}{adjust the position of the legend in x and y directions}
 
@@ -243,136 +243,42 @@ refers to the symbols legend, the second one to the choropleth legend.
 Default colors and palettes are defined by the cartographic
 theme. \link{mf_theme} documentation explains how to inspect and modify these
 default colors and palettes.\cr
-Current theme parameters are set in \code{mapsf} options and are extracted with
-getOption() in the following section.
 }
 
 \subsection{Relevant arguments and default values for each map type:}{
 
-Relevant arguments and default values are different for each map type, and
-they also may differ given the type of object that is displayed (polygons,
-lines or points).
-\subsection{Base maps (default)}{
-
-\code{mf_map()} can be used to display geographic layers (\code{sf} objects), using
-the default map type \strong{base}.
-
-For polygons:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{mf_map(x, col = getOption("mapsf.foreground"),
-       border = getOption("mapsf.highlight"),
-       lwd = .7, lty = 1,
-       alpha, expandBB, extent, bg, add)
-}\if{html}{\out{</div>}}
-
-For points:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{mf_map(x, col = getOption("mapsf.highlight),
-       border = getOption("mapsf.foreground"),
-       pch = 20, cex = 1, lwd = .7,
-       alpha, expandBB, extent, bg, add)
-}\if{html}{\out{</div>}}
-
-For lines:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{mf_map(x, col = getOption("mapsf.highlight),
-       lwd = .7, lty = 1,
-       alpha, expandBB, extent, bg, add)
-}\if{html}{\out{</div>}}
+The relevant arguments and their default values differ for each map type
+and for each type of geometry displayed (POINT, LINE or POLYGON).\cr
+They can be accessed via \link{mf_get_defaults}. For example, use
+\code{mf_get_defaults("prop", "POINT")} to obtain the list of
+arguments and their default values used by \code{mf_map()} to plot proportional
+symbols from a POINT layer.
 }
 
-\subsection{Choropleth maps}{
+\subsection{Map types}{
 
+\describe{
+\item{Base maps (default)}{
+\code{mf_map()} can be used to display geographic layers (\code{sf} objects), using
+the default map type \strong{base}.
+}
+\item{Choropleth maps}{
 With the \strong{choro} map type, \code{mf_map()} displays a choropleth map.\cr
 In choropleth maps, areas are shaded according to the variation of a
 quantitative variable.\cr
 They are used to represent ratios or indices.
-
-For polygons:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{mf_map(x, var, type = "choro",
-       breaks = "quantile", nbreaks, pal = getOption("mapsf.pal_seq"),
-       rev = FALSE, border = getOption("mapsf.highlight"),
-       lwd = .7, col_na = "white",
-       alpha, expandBB, extent, bg, add, leg_*)
-}\if{html}{\out{</div>}}
-
-For points:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{mf_map(x, var, type = "choro",
-       breaks = "quantile", nbreaks, pal = getOption("mapsf.pal_seq"),
-       rev = FALSE, border = getOption("mapsf.background"),
-       pch = 21, cex = 2, lwd = .7, col_na = "white",
-       alpha, expandBB, extent, bg, add, leg_*)
-}\if{html}{\out{</div>}}
-
-For lines:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{mf_map(x, var, type = "choro",
-       breaks = "quantile", nbreaks, pal = getOption("mapsf.pal_seq"),
-       rev = FALSE, lwd = .7, col_na = "white",
-       alpha, expandBB, extent, bg, add, leg_*)
-}\if{html}{\out{</div>}}
 }
-
-\subsection{Typology maps}{
-
+\item{Typology maps}{
 With the \strong{typo} map type, \code{mf_map()} displays a typology map.\cr
 In typology maps, areas are shaded according to the modalities of a
 qualitative variable.
-
-For polygons:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{mf_map(x, var, type = "typo",
-       pal = getOption("mapsf.pal_quali"), rev = FALSE, val_order,
-       border = getOption("mapsf.highlight"), lwd = .7, col_na = "white",
-       alpha, expandBB, extent, bg, add, leg_*)
-}\if{html}{\out{</div>}}
-
-For points:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{mf_map(x, var, type = "typo",
-       pal = getOption("mapsf.pal_quali"), rev = FALSE, val_order,
-       border = getOption("mapsf.background"),
-       pch = 21, cex = 2, lwd = .7, col_na = "white",
-       alpha, expandBB, extent, bg, add, leg_*)
-}\if{html}{\out{</div>}}
-
-For lines:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{mf_map(x, var, type = "typo",
-       pal = getOption("mapsf.pal_quali"), rev = FALSE,
-       val_order, lwd = .7, col_na = "white",
-       alpha, expandBB, extent, bg, add, leg_*)
-}\if{html}{\out{</div>}}
 }
-
-\subsection{Proportional symbols maps}{
-
+\item{Proportional symbols maps}{
 With the \strong{prop} map type, \code{mf_map()} displays symbols (squares or circles)
 with areas proportional to a quantitative variable (stocks).\cr
 For polygons, centroids are used to plot proportional symbols.
-
-For polygons and points:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{mf_map(x, var, type = "prop",
-       inches = .3, val_max, symbol = "circle",
-       col = getOption("mapsf.highlight),
-       border = getOption("mapsf.background), lwd = .7,
-       expandBB, extent, bg, alpha, add, leg_*)
-
-}\if{html}{\out{</div>}}
-
-For lines:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{mf_map(x, var, type = "prop",
-       val_max, lwd_max = 20, col = getOption("mapsf.highlight),
-       expandBB, extent, bg, alpha, add, leg_*)
-}\if{html}{\out{</div>}}
 }
-
-\subsection{Proportional symbols with choropleth coloration maps}{
-
+\item{Proportional symbols with choropleth coloration maps}{
 \code{mf_map()} with \strong{prop_choro} type creates symbols that are proportional
 to values of a first variable and colored to reflect the classification of a
 second variable.\cr
@@ -380,94 +286,28 @@ This map types uses two variables and some arguments need to be set for both
 variables (see \code{leg_title}, \code{leg_val_rnd} and \code{leg_horiz} Details).\cr
 For polygons, centroids are used to plot proportional symbols. This map type
 is not available for lines.
-
-For polygons and points:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{mf_map(x, var, type = "prop_choro",
-       inches = .3, val_max,  symbol = "circle",
-       pal = getOption("mapsf.pal_seq"), rev = FALSE,
-       breaks = "quantile", nbreaks, border = getOption("mapsf.background"),
-       lwd = .7, col_na = "white",
-       alpha, expandBB, extent, bg, add, leg_*)
-}\if{html}{\out{</div>}}
 }
-
-\subsection{Proportional symbols with typology coloration maps}{
-
+\item{Proportional symbols with typology coloration maps}{
 \code{mf_map()} with \strong{prop_typo} type creates symbols that are proportional
 to values of a first variable and colored to reflect the modalities of a
 second qualitative variable.\cr
 This map types uses two variables and some \code{leg_title} need to be set for
 both variables (see \code{leg_title} Details).\cr
 For polygons, centroids are used to plot proportional symbols.
-
-For polygons and points:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{mf_map(x, var, type = "prop_typo",
-       inches = .3, val_max, symbol = "circle",
-       border = getOption("mapsf.background"),
-       pal = getOption("mapsf.pal_quali"), rev = FALSE, val_order,
-       lwd = .7, col_na = "white",
-       alpha, expandBB, extent, bg, add, leg_*)
-}\if{html}{\out{</div>}}
-
-For lines:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{mf_map(x, var, type = "typo",
-       lwd_max = 15,
-       pal = getOption("mapsf.pal_quali"), rev = FALSE, val_order,
-       col_na = "white",
-       alpha, expandBB, extent, bg, add, leg_*)
-}\if{html}{\out{</div>}}
 }
-
-\subsection{Symbols maps}{
-
+\item{Symbols maps}{
 \code{mf_map()} can use symbols to display qualitative data, using \strong{symb}
 map type.\cr
 For polygons, centroids are used to plot symbols. This map type
 is not available for lines.
-
-For polygons and points:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{mf_map(x, var, type = "symb",
-       pch, cex = 2, lwd = .7, pal = getOption("mapsf.pal_quali"),
-       rev = FALSE, border = getOption("mapsf.background"),
-       val_order,
-       col_na = "grey", pch_na = 4, cex_na = 1,
-       alpha, expandBB, extent, bg, add, leg_*)
-}\if{html}{\out{</div>}}
 }
-
-\subsection{Graduated symbols maps}{
-
+\item{Graduated symbols maps}{
 With the \strong{grad} map type, \code{mf_map()} displays graduated symbols
 on a map.\cr
 Graduated symbols are based on classified quantitative variables.\cr
 For polygons, centroids are used to plot graduated symbols.
-
-For polygons and points:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{mf_map(x, var, type = "grad",
-       breaks = "quantile", nbreaks = 3,
-       col = getOption("mapsf.highlight"),
-       border = getOption("mapsf.background"),
-       lwd = .7, pch = 21, cex = seq(1, 4, length.out = nbreaks),
-       alpha, expandBB, extent, bg, add, leg_*)
-}\if{html}{\out{</div>}}
-
-For lines:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{mf_map(x, var, type = "grad",
-       breaks = "quantile", nbreaks = 3,
-       col = getOption("mapsf.highlight"),
-       lwd = seq(1, 4, length.out = nbreaks),
-       alpha, expandBB, extent, bg, add, leg_*)
-}\if{html}{\out{</div>}}
 }
-
-\subsection{Symbols with choropleth coloration maps}{
-
+\item{Symbols with choropleth coloration maps}{
 \code{mf_map()} with \strong{symb_choro} type creates symbols that reflect modalities
 of a first qualitative variable and colored to reflect the classification of
 a second variable.\cr
@@ -475,19 +315,8 @@ This map types uses two variables and some arguments need to be set for both
 variables (see \code{leg_title} and \code{leg_no_data} Details).\cr
 For polygons, centroids are used to plot symbols. This map type
 is not available for lines.
-
-For polygons and points:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{mf_map(x, var, type = "symb_choro",
-       pch, cex = 2, lwd = .7,
-       border = getOption("mapsf.background"), val_order,
-       pal = getOption("mapsf.pal_seq"), rev = FALSE,
-       breaks = "quantile", nbreaks,
-       pch_na = 4, cex_na = 1, col_na = "white",
-       alpha, expandBB, extent, bg, add, leg_*)
-}\if{html}{\out{</div>}}
 }
-
+}
 }
 }
 \examples{
