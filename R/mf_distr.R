@@ -42,6 +42,10 @@
 mf_distr <- function(x, nbins, bw, breaks, pal, alpha = 1, rev = FALSE,
                      main = "Distribution", yaxt = TRUE, ylab = "Density",
                      seed = 46) {
+  col_bg <- getOption("mapsf.background")
+  col_fg <- getOption("mapsf.foreground")
+  col_hi <- getOption("mapsf.highlight")
+
   x <- as.numeric(x)
   x <- x[!is.na(x)]
   x <- x[is.finite(x)]
@@ -99,9 +103,6 @@ mf_distr <- function(x, nbins, bw, breaks, pal, alpha = 1, rev = FALSE,
     xlab = "",
     ylab = ""
   )
-  # background
-  rcol <- getOption("mapsf.background")
-  rborder <- getOption("mapsf.background")
 
   recordGraphics(
     {
@@ -112,12 +113,12 @@ mf_distr <- function(x, nbins, bw, breaks, pal, alpha = 1, rev = FALSE,
         par("usr")[3] - plt[3] * (usr[4] - usr[3]) / (plt[4] - plt[3]),
         par("usr")[2] + (1 - plt[2]) * (usr[2] - usr[1]) / (plt[2] - plt[1]),
         par("usr")[4] + (1 - plt[4]) * (usr[4] - usr[3]) / (plt[4] - plt[3]),
-        col = rcol,
-        border = rborder,
+        col = col_bg,
+        border = col_bg,
         xpd = TRUE
       )
     },
-    list = list(rcol = rcol, rborder = rborder),
+    list = list(col_bg = col_bg),
     env = getNamespace("mapsf")
   )
 
@@ -132,33 +133,33 @@ mf_distr <- function(x, nbins, bw, breaks, pal, alpha = 1, rev = FALSE,
     axes = FALSE,
     xlab = "",
     main = "Distribution",
-    col.lab = getOption("mapsf.highlight"),
-    col.main = getOption("mapsf.highlight"),
-    col.axis = getOption("mapsf.highlight"),
-    col = getOption("mapsf.foreground"),
-    border = getOption("mapsf.background"),
+    col.lab = col_hi,
+    col.main = col_hi,
+    col.axis = col_hi,
+    col = col_fg,
+    border = col_bg,
     add = TRUE
   )
   title(
     main = main,
     ylab = ifelse(yaxt, ylab, ""),
     line = 2,
-    col.lab = getOption("mapsf.highlight"),
-    col.main = getOption("mapsf.highlight")
+    col.lab = col_hi,
+    col.main = col_hi
   )
   # smooth line
   lines(
     x = dx,
     y = dy,
     lwd = 2,
-    col = go(opt = "highlight")
+    col = col_hi
   )
   axis(
     side = 1,
     at = x_labels,
-    col.axis = getOption("mapsf.highlight"),
-    col = getOption("mapsf.highlight"),
-    col.ticks = getOption("mapsf.highlight")
+    col.axis = col_hi,
+    col = col_hi,
+    col.ticks = col_hi
   )
 
   if (isTRUE(yaxt)) {
@@ -167,15 +168,15 @@ mf_distr <- function(x, nbins, bw, breaks, pal, alpha = 1, rev = FALSE,
       pos = x_lim[1],
       at = y_labels,
       las = 2,
-      col.axis = getOption("mapsf.highlight"),
-      col = getOption("mapsf.highlight"),
-      col.ticks = getOption("mapsf.highlight")
+      col.axis = col_hi,
+      col = col_hi,
+      col.ticks = col_hi
     )
   }
 
   if (!missing(breaks)) {
     if (missing(pal)) {
-      pal <- getOption("mapsf.foreground")
+      pal <- col_fg
     }
     pal <- get_the_pal(
       pal = pal, nbreaks = length(breaks) - 1, alpha = alpha,
@@ -189,14 +190,14 @@ mf_distr <- function(x, nbins, bw, breaks, pal, alpha = 1, rev = FALSE,
       cex = .7,
       lwd = .8,
       bg = mycols,
-      col = getOption("mapsf.background")
+      col = col_bg
     )
     segments(
       x0 = breaks,
       y0 = rep(y_lim[1] - small_offset / 2, length(breaks)),
       x1 = breaks,
       y1 = rep(y_lim[1] + large_offset + small_offset / 2, length(breaks)),
-      col = getOption("mapsf.highlight"),
+      col = col_hi,
       lwd = 2
     )
   } else {
@@ -206,8 +207,8 @@ mf_distr <- function(x, nbins, bw, breaks, pal, alpha = 1, rev = FALSE,
       pch = 21,
       cex = .7,
       lwd = .8,
-      bg = getOption("mapsf.highlight"),
-      col = getOption("mapsf.background")
+      bg = col_hi,
+      col = col_bg
     )
 
     box_plot(
@@ -215,7 +216,7 @@ mf_distr <- function(x, nbins, bw, breaks, pal, alpha = 1, rev = FALSE,
       y = y_lim[1],
       large_offset = large_offset,
       small_offset = small_offset,
-      col = getOption("mapsf.background"),
+      col = col_bg,
       lwd = 4
     )
     box_plot(
@@ -223,7 +224,7 @@ mf_distr <- function(x, nbins, bw, breaks, pal, alpha = 1, rev = FALSE,
       y = y_lim[1],
       large_offset = large_offset,
       small_offset = small_offset,
-      col = getOption("mapsf.highlight"),
+      col = col_hi,
       lwd = 1.5
     )
   }
