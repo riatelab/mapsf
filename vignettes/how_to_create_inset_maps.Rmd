@@ -51,7 +51,7 @@ mf_theme(mar = c(0, 0, 0, 0))
 # data import
 mtq <- mf_get_mtq()
 # Selection of a target municipality to display in the inset
-mtq_target <- mtq[c(26), ]
+mtq_target <- mtq[26, ]
 # Display the base map
 mf_map(mtq, expandBB = c(0, 0, 0, .25))
 # display the target on the main map
@@ -71,7 +71,7 @@ Here we add a title, a shadow, a scale bar, other Martinique municipalities and 
 # set a theme
 mf_theme("sol_dark")
 # Selection of a target municipality to display in the inset
-mtq_target <- mtq[c(26), ]
+mtq_target <- mtq[26, ]
 # Display the base map
 mf_map(mtq, expandBB = c(0, 0, 0, .25))
 # display the target on the main map

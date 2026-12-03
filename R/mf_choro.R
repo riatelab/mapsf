@@ -42,7 +42,7 @@ choro <- function(x, var,
   # get the color vector
   cols <- get_col_vec(x = x[[var]], breaks = breaks, pal = pal)
   ## NA mgmt
-  no_data <- ifelse(any(is.na(cols)), TRUE, FALSE)
+  no_data <- anyNA(cols)
   cols[is.na(cols)] <- col_na
 
 

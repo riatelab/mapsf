@@ -232,7 +232,7 @@ mf_map(
   type = "prop_choro",
   border = "grey50",
   lwd = 1,
-  leg_pos = c("topright"),
+  leg_pos = "topright",
   leg_title = c("Population", "Median Income\n(in euros)"),
   breaks = "equal",
   nbreaks = 4,

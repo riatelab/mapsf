@@ -297,11 +297,11 @@ default_add <- function(add, type) {
 geom_preparation <- function(x, type) {
   geom_type <- get_geom_type(x)
 
-  if (geom_type %in% c("LINE") && type %in% c("prop_choro", "symb_choro", "symb")) {
+  if (geom_type %in% "LINE" && type %in% c("prop_choro", "symb_choro", "symb")) {
     stop("This map type is not available for lines.", call. = FALSE)
   }
 
-  if (geom_type %in% c("POLYGON") && type %in% c("prop", "prop_typo", "grad", "prop_choro", "symb_choro", "symb")) {
+  if (geom_type %in% "POLYGON" && type %in% c("prop", "prop_typo", "grad", "prop_choro", "symb_choro", "symb")) {
     st_geometry(x) <- st_centroid(x = st_geometry(x), of_largest_polygon = TRUE)
   }
 

@@ -42,7 +42,7 @@ typo <- function(x,
   # get the color vector
   cols <- get_vect_mod(x = x[[var]], val = pal, mod = val_order)
   ## NA mgmt
-  no_data <- ifelse(any(is.na(cols)), TRUE, FALSE)
+  no_data <- anyNA(cols)
   cols[is.na(cols)] <- col_na
 
   if (add == FALSE) {
