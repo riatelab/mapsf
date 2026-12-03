@@ -68,16 +68,6 @@ get_vect_mod <- function(x, val, mod){
   return(ref[match(x, ref[, 1]), 2])
 }
 
-
-#' @name get_size
-#' @title get_size
-#' @description get a vector of radii
-#' @param inches inches
-#' @param var var
-#' @param fixmax fixmax
-#' @param symbol symbols
-#' @return a vector of radii
-#' @noRd
 get_size <- function(var, inches, val_max, symbol) {
   switch(symbol,
     circle = {
@@ -92,45 +82,6 @@ get_size <- function(var, inches, val_max, symbol) {
   return(size)
 }
 
-
-# Plot symbols
-plot_symbols <- function(symbol, dots, sizes, mycols, border, lwd, inches) {
-  if (inherits(dots, c("sf", "sfc"))) {
-    xy <- st_set_geometry(dots[, 1:2], NULL)
-  } else {
-    xy <- dots
-  }
-  switch(symbol,
-    circle = {
-      symbols(
-        x = xy[, 1],
-        y = xy[, 2],
-        circles = sizes,
-        bg = mycols,
-        fg = border,
-        lwd = lwd,
-        add = TRUE,
-        inches = inches,
-        asp = 1
-      )
-    },
-    square = {
-      symbols(
-        x = xy[, 1],
-        y = xy[, 2],
-        squares = sizes,
-        bg = mycols,
-        fg = border,
-        lwd = lwd,
-        add = TRUE,
-        inches = inches * 2,
-        asp = 1
-      )
-    }
-  )
-}
-
-
 get_modalities <- function(x, val_order) {
   mod <- unique(x)
   mod <- mod[!is.na(mod)]
@@ -140,11 +91,6 @@ get_modalities <- function(x, val_order) {
   }
   return(val_order)
 }
-
-
-
-
-
 
 
 # split multiple legend position
@@ -158,7 +104,6 @@ defunct_leg <- function(x) {
       return(x)
     }
   }
-
   stop(paste0(
     "The use of separated legends for this map type is defunct.\n",
     "Please, use only one value for leg_pos",
@@ -346,7 +291,6 @@ default_add <- function(add, type) {
       )
     }
   }
-
   return(add)
 }
 
