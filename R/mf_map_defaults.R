@@ -324,7 +324,7 @@ mf_get_defaults <- function(type, geom_type) {
         add = NULL
       )
     }
-    if (geom_type == "LINE"){
+    if (geom_type == "LINE") {
       stop("This map type is not available for lines.", call. = FALSE)
     }
   }
@@ -421,8 +421,8 @@ mf_get_defaults <- function(type, geom_type) {
         leg_fg = getOption("mapsf.highlight"),
         leg_bg = getOption("mapsf.foreground"),
         add = NULL
-        )
-     }
+      )
+    }
     if (geom_type %in% c("POINT", "POLYGON")) {
       dv <- list(
         breaks = "quantile",
@@ -454,5 +454,42 @@ mf_get_defaults <- function(type, geom_type) {
       )
     }
   }
+  if (type == "symb") {
+    if (geom_type %in% c("POINT", "POLYGON")) {
+      dv <- list(
+        pal = getOption("mapsf.pal_quali"),
+        alpha = NULL,
+        rev = FALSE,
+        border = getOption("mapsf.background"),
+        pch = c(21:25, 0:20, 32:127),
+        cex = 2,
+        lwd = .7,
+        col_na = "grey",
+        pch_na = 4,
+        cex_na = 1,
+        val_order = NULL,
+        extent = NULL,
+        bg = getOption("mapsf.background"),
+        expandBB = rep(0, 4),
+        leg_pos = "auto",
+        leg_title = "auto",
+        leg_title_cex = .8,
+        leg_val_cex = .6,
+        leg_no_data = "No data",
+        leg_frame = FALSE,
+        leg_frame_border = getOption("mapsf.foreground"),
+        leg_adj = c(0, 0),
+        leg_fg = getOption("mapsf.highlight"),
+        leg_bg = getOption("mapsf.foreground"),
+        leg_size = 1,
+        add = NULL
+      )
+    }
+    if (geom_type == "LINE") {
+      stop("This map type is not available for lines.", call. = FALSE)
+    }
+  }
+
+
   return(dv)
 }

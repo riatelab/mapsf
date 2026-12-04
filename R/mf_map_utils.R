@@ -63,7 +63,7 @@ get_col_vec <- function(x, breaks, pal) {
   return(colvec)
 }
 
-get_vect_mod <- function(x, val, mod){
+get_vect_mod <- function(x, val, mod) {
   ref <- data.frame(mod = mod, val = val)
   return(ref[match(x, ref[, 1]), 2])
 }
@@ -309,10 +309,16 @@ geom_preparation <- function(x, type) {
 
 
 get_point_cols <- function(pch, col, border) {
-  if (pch %in% 21:25) {
-    pt_col <- border
+  if (length(pch) == 1) {
+    if (pch %in% 21:25) {
+      pt_col <- border
+    } else {
+      pt_col <- col
+    }
   } else {
     pt_col <- col
+    v <- pch %in% 21:25
+    pt_col[v] <- border[v]
   }
   pt_bg <- col
   return(list(col = pt_col, bg = pt_bg))
@@ -338,7 +344,6 @@ prop_data_cleaning <- function(x = x, var = var) {
 
   x <- x[is.finite(x[[var]]), ]
   lxinf <- nrow(x)
-
 
   nna <- lx - lxna
   nn0 <- lx - nna - lx0
@@ -462,36 +467,32 @@ check_length <- function(x, y, min, max, rep, varname) {
   if (is.null(x)) {
     x <- seq(min, max, length.out = y)
   }
-  if (length(x) != y) {
+  lx <- length(x)
+  if (lx != y) {
     if (isTRUE(rep)) {
-      message(
-        paste0(
-          "The length of ",
-          varname[1],
-          " does not match the number of ",
-          varname[2],
-          ". The first ",
-          varname[1],
-          " value is used for all",
-          " ",
-          varname[2],
-          "."
-        )
-      )
-      x <- rep(x[1], y)
+      if (lx > y) {
+        x <- x[seq_len(y)]
+      } else {
+        if (lx != 1) {
+          message(
+            paste0(
+              "The length of ", varname[1], " does not match the number of ",
+              varname[2], ". The first ", varname[1], " value is used for all",
+              " ", varname[2], "."
+            )
+          )
+        }
+        x <- rep(x[1], y)
+      }
     } else {
       stop(
         paste0(
-          "The length of ",
-          varname[1],
-          " does not match the number of ",
-          varname[2],
-          "."
+          "The length of ", varname[1], " does not match the number of ",
+          varname[2], "."
         ),
         call. = FALSE
       )
     }
-    print("kk")
   }
   return(x)
 }
