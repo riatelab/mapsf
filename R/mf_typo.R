@@ -34,13 +34,13 @@ typo <- function(x,
   border <- length_arg(border)
 
   # get modalities
-  val_order <- get_modalities(x = x[[var]], val_order = val_order)
+  modalities <- get_modalities(x = x[[var]], val_order = val_order)
   # get the color palette
   pal <- get_the_pal(
-    pal = pal, nbreaks = length(val_order), alpha = alpha, rev = !rev
+    pal = pal, nbreaks = length(modalities), alpha = alpha, rev = !rev
   )
   # get the color vector
-  cols <- get_vect_mod(x = x[[var]], val = pal, mod = val_order)
+  cols <- get_vect_mod(x = x[[var]], val = pal, mod = modalities)
   ## NA mgmt
   no_data <- anyNA(cols)
   cols[is.na(cols)] <- col_na
@@ -54,7 +54,7 @@ typo <- function(x,
     leg(
       type = "typo",
       pos = leg_pos,
-      val = val_order,
+      val = modalities,
       title = leg_title,
       title_cex = leg_title_cex,
       val_cex = leg_val_cex,
@@ -77,7 +77,7 @@ typo <- function(x,
     leg(
       type = "typo",
       pos = leg_pos,
-      val = val_order,
+      val = modalities,
       title = leg_title,
       title_cex = leg_title_cex,
       val_cex = leg_val_cex,
@@ -101,11 +101,11 @@ typo <- function(x,
       col = cols$col, bg = cols$bg,
       cex = cex, pch = pch, lwd = lwd, add = TRUE
     )
-    n <- length(val_order)
+    n <- length(modalities)
     leg(
       type = "symb",
       pos = leg_pos,
-      val = val_order,
+      val = modalities,
       title = leg_title,
       title_cex = leg_title_cex,
       val_cex = leg_val_cex,

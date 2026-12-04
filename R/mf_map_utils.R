@@ -83,10 +83,9 @@ get_size <- function(var, inches, val_max, symbol) {
 }
 
 get_modalities <- function(x, val_order) {
-  mod <- unique(x)
-  mod <- mod[!is.na(mod)]
-  # check val_order vs mod values
   if (missing(val_order) || is.null(val_order)) {
+    mod <- unique(x)
+    mod <- mod[!is.na(mod)]
     val_order <- sort(mod)
   }
   return(val_order)
