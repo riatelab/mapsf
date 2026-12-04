@@ -27,7 +27,6 @@ prop <- function(x,
                  leg_size,
                  add,
                  geom_type) {
-
   border <- length_arg(border)
   col <- get_hex_pal(col, alpha)
   x <- prop_data_cleaning(x, var)

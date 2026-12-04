@@ -27,7 +27,6 @@ grad <- function(x,
                  leg_frame_border,
                  add,
                  geom_type) {
-
   col <- get_hex_pal(col, alpha)
   col <- length_arg(col)
   x <- prop_data_cleaning(x, var)
@@ -67,7 +66,7 @@ grad <- function(x,
     )
   }
 
-  if (geom_type == "POINT"){
+  if (geom_type == "POINT") {
     cex <- check_length(
       x = cex, y = nbreaks, min = 1, max = 4,
       rep = FALSE, varname = c("cex", "breaks")

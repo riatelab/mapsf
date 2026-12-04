@@ -33,7 +33,6 @@ symb_choro <- function(x, var,
                        leg_box_border,
                        leg_box_cex = c(1, 1),
                        add) {
-
   bg <- go(bg, "background")
   border <- go(border, "background")
   leg_box_border <- go(leg_box_border, "highlight")

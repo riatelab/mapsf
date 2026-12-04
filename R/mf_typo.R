@@ -27,7 +27,6 @@ typo <- function(x,
                  leg_bg,
                  add,
                  geom_type) {
-
   lwd <- length_arg(lwd)
   cex <- length_arg(cex)
   pch <- length_arg(pch)

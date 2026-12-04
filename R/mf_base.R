@@ -11,7 +11,6 @@ base <- function(x,
                  bg,
                  expandBB,
                  geom_type) {
-
   col <- get_hex_pal(col, alpha)
 
   if (add == FALSE) {

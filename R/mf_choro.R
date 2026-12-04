@@ -31,7 +31,6 @@ choro <- function(x, var,
                   leg_frame_border,
                   add,
                   geom_type) {
-
   border <- length_arg(border)
 
   # get the breaks

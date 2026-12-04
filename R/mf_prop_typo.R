@@ -31,7 +31,6 @@ prop_typo <- function(x, var,
                       leg_box_cex = c(1, 1),
                       add,
                       geom_type) {
-
   border <- length_arg(border)
   leg_pos <- defunct_leg(leg_pos)
   leg_title <- test2args(leg_title)
