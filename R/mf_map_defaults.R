@@ -489,7 +489,48 @@ mf_get_defaults <- function(type, geom_type) {
       stop("This map type is not available for lines.", call. = FALSE)
     }
   }
-
-
+  if (type == "symb_choro") {
+    if (geom_type %in% c("POINT", "POLYGON")) {
+      dv <- list(
+        pal = getOption("mapsf.pal_seq"),
+        alpha = NULL,
+        rev = FALSE,
+        breaks = "quantile",
+        nbreaks = "auto",
+        border = getOption("mapsf.background"),
+        pch = c(21:25, 0:20, 32:127),
+        cex = 2,
+        lwd = .7,
+        pch_na = 4,
+        cex_na = 1,
+        col_na = "white",
+        val_order = NULL,
+        extent = NULL,
+        bg = getOption("mapsf.background"),
+        expandBB = rep(0, 4),
+        leg_pos = "auto",
+        leg_title = "auto",
+        leg_title_cex = .8,
+        leg_val_cex = .6,
+        leg_val_rnd = 2,
+        leg_val_dec = ".",
+        leg_val_big = "",
+        leg_no_data = c("No data", "No data"),
+        leg_frame = FALSE,
+        leg_frame_border = getOption("mapsf.foreground"),
+        leg_horiz = FALSE,
+        leg_adj = c(0, 0),
+        leg_fg = getOption("mapsf.highlight"),
+        leg_bg = getOption("mapsf.foreground"),
+        leg_size = 1,
+        leg_box_border = getOption("mapsf.highlight"),
+        leg_box_cex = c(1, 1),
+        add = NULL
+      )
+    }
+    if (geom_type == "LINE") {
+      stop("This map type is not available for lines.", call. = FALSE)
+    }
+  }
   return(dv)
 }

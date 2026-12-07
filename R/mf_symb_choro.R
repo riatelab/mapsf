@@ -1,144 +1,117 @@
 symb_choro <- function(x, var,
                        pal,
-                       alpha = NULL,
-                       rev = FALSE,
-                       breaks = "quantile",
+                       alpha,
+                       rev,
+                       breaks,
                        nbreaks,
                        border,
                        pch,
-                       cex = 2,
-                       lwd = .7,
-                       pch_na = 4,
-                       cex_na = 1,
-                       col_na = "white",
+                       cex,
+                       lwd,
+                       pch_na,
+                       cex_na,
+                       col_na,
                        val_order,
-                       extent = x,
+                       extent,
                        bg,
-                       expandBB = rep(0, 4),
-                       leg_pos = "top",
-                       leg_title = var,
-                       leg_title_cex = .8,
-                       leg_val_cex = .6,
-                       leg_val_rnd = 2,
-                       leg_val_dec = ".",
-                       leg_val_big = "",
-                       leg_no_data = c("No data", "No data"),
-                       leg_frame = FALSE,
+                       expandBB,
+                       leg_pos,
+                       leg_title,
+                       leg_title_cex,
+                       leg_val_cex,
+                       leg_val_rnd,
+                       leg_val_dec,
+                       leg_val_big,
+                       leg_no_data,
+                       leg_frame,
                        leg_frame_border,
-                       leg_horiz = FALSE,
-                       leg_adj = c(0, 0),
+                       leg_horiz,
+                       leg_adj,
                        leg_fg,
                        leg_bg,
-                       leg_size = 1,
+                       leg_size,
                        leg_box_border,
-                       leg_box_cex = c(1, 1),
-                       add) {
-  bg <- go(bg, "background")
-  border <- go(border, "background")
-  leg_box_border <- go(leg_box_border, "highlight")
-  leg_fg <- go(leg_fg, "highlight")
-  leg_bg <- go(leg_bg, "foreground")
-  leg_frame_border <- go(leg_frame_border, "foreground")
-  pal <- go(pal, "pal_seq")
+                       leg_box_cex,
+                       add,
+                       geom_type) {
+  leg_pos <- defunct_leg(leg_pos)
+  leg_title <- test2args(leg_title)
+  leg_no_data <- test2args(leg_no_data)
+  no_data <- c(FALSE, FALSE)
+  lwd <- length_arg(lwd)
+  border <- length_arg(border)
 
-
-  xout <- x
-  var2 <- var[2]
   var1 <- var[1]
+  var2 <- var[2]
 
-  # get the breaks
   breaks <- mf_get_breaks(x = x[[var2]], nbreaks = nbreaks, breaks = breaks)
   nbreaks <- length(breaks) - 1
-  # get the cols
+  # get the color palette
   pal <- get_the_pal(pal = pal, nbreaks = nbreaks, alpha = alpha, rev = !rev)
   # get the color vector
-  mycols <- get_col_vec(x = x[[var2]], breaks = breaks, pal = pal)
-
-  no_data <- c(FALSE, FALSE)
-  if (max(is.na(mycols)) == 1) {
-    no_data[2] <- TRUE
-  }
-  mycols[is.na(mycols)] <- col_na
+  cols <- get_col_vec(x = x[[var2]], breaks = breaks, pal = pal)
+  ## NA mgmt
+  no_data[2] <- anyNA(cols)
+  cols[is.na(cols)] <- col_na
 
   # get modalities
-  val_order <- get_modalities(
-    x = x[[var1]],
-    val_order = val_order
+  modalities <- get_modalities(x = x[[var1]], val_order = val_order)
+
+  # symbols type
+  pch <- check_length(
+    x = pch,
+    y = length(modalities),
+    rep = TRUE,
+    varname = c("pch", "modalities")
   )
+  pchs <- get_vect_mod(x = x[[var1]], val = pch, mod = modalities)
+  no_data[1] <- anyNA(pchs)
+  pchs[is.na(pchs)] <- pch_na
 
-  if (missing(pch)) {
-    pchs <- c(21:25, 0:20, 32:127)
-    pch <- pchs[seq_along(val_order)]
-  }
-  if (length(pch) != length(val_order)) {
-    message(paste0(
-      "The length of pch does not match the number of ",
-      "modalities. The first pch is used for all modalities."
-    ))
-    pch <- rep(pch[1], length(val_order))
-  }
-  if (length(cex) != length(val_order)) {
-    if (length(cex) != 1) {
-      message(paste0(
-        "The length of cex does not match the number of ",
-        "modalities. The first cex is used for all modalities."
-      ))
-    }
-    cex <- rep(cex[1], length(val_order))
-  }
-
-  # get symbol list and association
-  mysym <- get_vect_mod(
-    x = x[[var1]], val = pch,
-    mod = val_order
+  # symbols size
+  cex <- check_length(
+    x = cex,
+    y = length(modalities),
+    rep = TRUE,
+    varname = c("cex", "modalities")
   )
+  cexs <- get_vect_mod(x = x[[var1]], val = cex, mod = modalities)
+  cexs[is.na(cexs)] <- cex_na
 
-  mycex <- get_vect_mod(
-    x = x[[var1]], val = cex,
-    mod = val_order
+  cols <- get_point_cols(
+    pch = pchs, col = cols,
+    border = rep(border, length(pchs))
   )
-
-  if (max(is.na(mysym)) == 1) {
-    no_data[1] <- TRUE
-  }
-  mysym[is.na(mysym)] <- pch_na
-  mycex[is.na(mycex)] <- cex_na
-
-  border <- border[[1]]
-  lwd <- lwd[[1]]
-
-  mycolspt <- mycols
-  mycolspt[mysym %in% 21:25] <- border
-  mycolsptbg <- mycols
 
   if (add == FALSE) {
     mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
   }
 
-  plot(st_geometry(x),
-    col = mycolspt, bg = mycolsptbg, cex = mycex, pch = mysym,
-    lwd = lwd, add = TRUE
+  plot(
+    st_geometry(x),
+    col = cols$col,
+    bg = cols$bg,
+    cex = cexs,
+    pch = pchs,
+    lwd = lwd,
+    add = TRUE
   )
 
-  leg_pos <- defunct_leg(leg_pos)
-  ccol <- getOption("mapsf.foreground")
-  border <- rep(border, length(cex))
-
-  leg_title <- test2args(leg_title)
-  leg_no_data <- test2args(leg_no_data)
-
+  leg_border <- rep(border, length(pch))
+  leg_lwd <- rep(lwd, length(pch))
+  leg_pal1 <- getOption("mapsf.foreground")
   la1 <- list(
     type = "symb",
-    val = val_order,
+    val = modalities,
     title = leg_title[1],
-    col_na = ccol,
+    col_na = leg_pal1,
     no_data = no_data[1],
     no_data_txt = leg_no_data[1],
-    pal = rep(ccol, length(val_order)),
-    border = border,
+    pal = rep(leg_pal1, length(modalities)),
+    border = leg_border,
     cex = cex,
     pch = pch,
-    lwd = lwd,
+    lwd = leg_lwd,
     cex_na = cex_na,
     pch_na = pch_na
   )
@@ -160,11 +133,18 @@ symb_choro <- function(x, var,
     box_cex = leg_box_cex
   )
   lg <- do.call(leg_comp, la2)
-  leg_draw(lg,
-    pos = leg_pos, bg = leg_bg, fg = leg_fg, size = leg_size,
-    frame = leg_frame, title_cex = leg_title_cex,
-    val_cex = leg_val_cex, mar = getOption("mapsf.mar"),
-    adj = leg_adj, frame_border = leg_frame_border
+  leg_draw(
+    lg,
+    pos = leg_pos,
+    bg = leg_bg,
+    fg = leg_fg,
+    size = leg_size,
+    frame = leg_frame,
+    title_cex = leg_title_cex,
+    val_cex = leg_val_cex,
+    mar = getOption("mapsf.mar"),
+    adj = leg_adj,
+    frame_border = leg_frame_border
   )
-  return(invisible(xout))
+  return(invisible(NULL))
 }
