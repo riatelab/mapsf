@@ -46,7 +46,7 @@ importFrom(classInt,classIntervals)
 importFrom(grDevices,
   col2rgb,
   colorRampPalette,
-  dev.list,
+  dev.cur,
   dev.size,
   hcl.colors,
   hcl.pals,

@@ -189,7 +189,7 @@ get_val_rnd <- function(val, val_rnd, val_dec = getOption("OutDec"),
 
 get_leg_pos <- function(x, leg_pos) {
   if (length(leg_pos) == 1 && !is.na(leg_pos) && leg_pos == "auto") {
-    if (is.null(dev.list())) {
+    if (dev.cur() == 1) {
       bb <- st_bbox(x)
     } else {
       p <- par("usr")
@@ -279,12 +279,11 @@ default_add <- function(add, type) {
       prop_typo = TRUE,
       symb_choro = TRUE
     )
-
-    if (is.null(dev.list())) {
+    if (dev.cur() == 1) {
       add <- FALSE
     }
   } else {
-    if (is.null(dev.list()) && isTRUE(add)) {
+    if (dev.cur() == 1 && isTRUE(add)) {
       stop("No geographic layer has been mapped yet. Use add=FALSE.",
         call. = FALSE
       )

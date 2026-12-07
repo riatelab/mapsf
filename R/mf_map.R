@@ -489,8 +489,6 @@ mf_map <- function(x,
                    leg_box_border,
                    leg_box_cex,
                    ...) {
-  op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
-  on.exit(par(op), add = TRUE)
 
   if (isTRUE(inherits(x, "SpatVector"))) {
     x <- st_as_sf(x)
@@ -503,7 +501,6 @@ mf_map <- function(x,
   geom_type <- get_geom_type(x)
 
   add <- default_add(add, type)
-
   argx <- as.list(match.call()[-1])
   argx <- argx[!names(argx) %in% "type"]
 
@@ -518,12 +515,12 @@ mf_map <- function(x,
   # enabling pipe without side effect
   argx$x <- eval(x)
 
-  if (type %in% c("base", "prop", "choro", "typo", "prop_choro", "prop_typo", "grad", "symb")) {
-    def_arg <- mf_get_defaults(type, geom_type)
-    argx <- modifyList(def_arg, argx)
-    argx$geom_type <- geom_type
-  }
+  def_arg <- mf_get_defaults(type, geom_type)
+  argx <- modifyList(def_arg, argx)
+  argx$geom_type <- geom_type
 
+  op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
+  on.exit(par(op), add = TRUE)
   do.call(what = get(type), argx, envir = parent.frame())
 
   return(invisible(x))

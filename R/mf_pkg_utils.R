@@ -2,7 +2,7 @@
 #' @importFrom s2 as_s2_geography s2_data_countries s2_difference s2_union_agg
 #' @importFrom s2 s2_buffer_cells as_s2_geography s2_intersection
 #' @importFrom maplegend leg leg_comp leg_draw
-#' @importFrom grDevices colorRampPalette dev.list png svg hcl.colors
+#' @importFrom grDevices colorRampPalette dev.cur png svg hcl.colors
 #'   nclass.Sturges recordGraphics hcl.pals dev.size xy.coords col2rgb rgb
 #' @importFrom stats aggregate median na.omit quantile runif sd bw.SJ density
 #' @importFrom sf st_polygon st_multilinestring st_multipolygon st_buffer
@@ -34,7 +34,7 @@ go <- function(x, opt) {
 
 
 test_cur_plot <- function() {
-  if (is.null(dev.list())) {
+  if (dev.cur() == 1) {
     stop("You can only use this feature on an existing plot.", call. = FALSE)
   }
 }
