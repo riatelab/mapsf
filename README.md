@@ -5,7 +5,7 @@
 [![mapsf status
 badge](https://riatelab.r-universe.dev/mapsf/badges/version)](https://riatelab.r-universe.dev/mapsf)
 ![code coverage:
-96%](https://img.shields.io/badge/code_coverage-96%25-green)
+97%](https://img.shields.io/badge/code_coverage-97%25-green)
 [![status](https://tinyverse.netlify.app/badge/mapsf)](https://CRAN.R-project.org/package=mapsf)
 [![downloads](https://cranlogs.r-pkg.org/badges/mapsf?color=brightgreen)](https://cran.r-project.org/package=mapsf)
 

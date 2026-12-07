@@ -3,10 +3,18 @@
 This is the second major version of mapsf. 
 
 ## Feat
-- add a new "auto" position for legends tha finds the less occupied space on
-the current plot to put the legend
+- use an explicit "auto" position for legends that finds the less occupied space 
+on the current plot to put the legend
 - add a "xpd" argument to mf_text() to allow displaying texts on plot margins
 - add minimal support for SpatVect from terra to mf_map()
+- add a new legend type "choro_histo", a legend that combine choropleth and 
+histogram legends
+- use an explicit default "auto" value for leg_title argument
+- use an explicit "auto" modality to automatically compute a number of classes 
+in mf_get_breaks() and mf_map()
+- introduce mf_get_defaults() a function that list default mf_map() arguments 
+and their defaults values, according to map type and gom type
+
 
 ## Breaking changes
 - remove all deprecated functions: mf_annotation(), mf_export(), mf_init(), 
@@ -18,7 +26,11 @@ mf_prop_typo(), mf_prop_choro(), mf_symb_choro()
 "inner", "line", "cex" and "font"
 - remove distinct legends in mf_map() with types "prop_choro", "prop_typo" 
 and "symb_choro"
-- use smaller defautl inner margins for all map types (expandBB)
+- use smaller default inner margins for all map types (expandBB)
+- the title space is plotted using default title params 
+(col, tab, banner, etc.) with mf_map() / mf_raster() calls
+- the 'jenks' classification method is no longer available, better methods are
+used instead
 
 
 # mapsf 1.3.0
