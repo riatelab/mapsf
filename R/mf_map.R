@@ -106,9 +106,8 @@
 #'
 #' \describe{
 #' \item{x}{
-#' an object of class `sf`, or a `SpatVector` from `terra`.
-#' For the *base* map type `sfc` and `sfg` objects are
-#' also accepted.
+#' an object of class `sf`. `sfc` and `sfg` objects are accepted for the
+#' *base* map type.
 #' }
 #' \item{var}{
 #' A vector of two names is required for the following map types.\cr
@@ -493,10 +492,6 @@ mf_map <- function(x,
   argx <- argx[!names(argx) %in% c("type", "...", "x", "add")]
   argx <- mget(names(argx), envir = environment(), inherits = FALSE)
   argx <- check_args(argx, type)
-
-  if (isTRUE(inherits(x, "SpatVector"))) {
-    x <- st_as_sf(x)
-  }
 
   input_validation(x, var, type)
 

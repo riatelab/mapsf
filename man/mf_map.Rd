@@ -158,9 +158,8 @@ georeferenced plot.
 \details{
 \describe{
 \item{x}{
-an object of class \code{sf}, or a \code{SpatVector} from \code{terra}.
-For the \emph{base} map type \code{sfc} and \code{sfg} objects are
-also accepted.
+an object of class \code{sf}. \code{sfc} and \code{sfg} objects are accepted for the
+\emph{base} map type.
 }
 \item{var}{
 A vector of two names is required for the following map types.\cr

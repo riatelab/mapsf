@@ -6,7 +6,6 @@ This is the second major version of mapsf.
 - use an explicit "auto" position for legends that finds the less occupied space 
 on the current plot to put the legend
 - add a "xpd" argument to mf_text() to allow displaying texts on plot margins
-- add minimal support for SpatVect from terra to mf_map()
 - add a new legend type "choro_histo", a legend that combine choropleth and 
 histogram legends
 - use an explicit default "auto" value for leg_title argument
