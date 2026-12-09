@@ -7,7 +7,7 @@
 mf_raster(
   x,
   type,
-  nbreaks,
+  nbreaks = "auto",
   breaks = "equal",
   val_order,
   pal,

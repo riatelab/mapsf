@@ -6,7 +6,7 @@
 #'
 #' @param x a vector of numeric values. NA and Inf values are not used in the
 #' classification.
-#' @param nbreaks a number of classes. A number of classes
+#' @param nbreaks a number of classes (>=2). A number of classes
 #' is automatically computed with [nclass.Sturges] when `nbreaks="auto"`.
 #' @param breaks a classification method; the main methods are "quantile",
 #' "equal", "msd", "ckmeans" (natural breaks), "Q6" and "geom".
@@ -83,9 +83,11 @@ mf_get_breaks <- function(x, nbreaks = "auto", breaks, k = 1,
   ckavailable <- requireNamespace("Ckmeans.1d.dp", quietly = TRUE)
 
   # default number of classes
-  if (missing(nbreaks) || nbreaks == "auto") {
+  if (nbreaks == "auto") {
     nbreaks <- grDevices::nclass.Sturges(x)
   }
+
+  nbreaks <- pmax(nbreaks, 2)
 
   if (breaks == "jenks") {
     r_method <- ifelse(ckavailable, "ckmeans", "fisher")

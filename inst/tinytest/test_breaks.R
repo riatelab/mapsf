@@ -36,3 +36,7 @@ expect_equal(mapsf:::get_breaks_methods_names(),
                "headtails", "maximum", "box", "q6", "arith", "em"
              ))
 expect_warning(mf_get_breaks(x = x, nbreaks = 6, breaks = "jenks"))
+
+expect_length(mf_get_breaks(x = x, nbreaks = 1, breaks = "quantile"), 3)
+expect_length(mf_get_breaks(x = x, nbreaks = 1, breaks = "geom"), 3)
+

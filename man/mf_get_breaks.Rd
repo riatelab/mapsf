@@ -10,7 +10,7 @@ mf_get_breaks(x, nbreaks = "auto", breaks, k = 1, central = FALSE, ...)
 \item{x}{a vector of numeric values. NA and Inf values are not used in the
 classification.}
 
-\item{nbreaks}{a number of classes. A number of classes
+\item{nbreaks}{a number of classes (>=2). A number of classes
 is automatically computed with \link{nclass.Sturges} when \code{nbreaks="auto"}.}
 
 \item{breaks}{a classification method; the main methods are "quantile",

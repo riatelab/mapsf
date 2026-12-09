@@ -98,7 +98,7 @@
 #' }
 mf_raster <- function(x,
                       type,
-                      nbreaks,
+                      nbreaks = "auto",
                       breaks = "equal",
                       val_order,
                       pal,
@@ -161,7 +161,6 @@ mf_raster <- function(x,
   ops$box <- ifelse(is.null(ops$box), FALSE, ops$box)
   ops$mar <- NA
   ops$alpha <- alpha
-  ops$ext <- terra::vect(terra::ext(x))
   ops$ext <- terra::vect(terra::ext(x))
 
   # Multiband Raster
