@@ -25,7 +25,7 @@ mf_theme(
 )
 }
 \arguments{
-\item{x}{name of a map theme. One of 'base', 'grey', 'sol_light', 'sol_dark', 'mint', 'dracula', 'rzine', 'pistachio'. The default theme is 'base'.}
+\item{x}{name of a map theme, or a nammed list of arguments.One of 'base', 'grey', 'sol_light', 'sol_dark', 'mint', 'dracula', 'rzine', 'pistachio'. The default theme is 'base'.}
 
 \item{mar}{a numeral vector of the form c(bottom, left, top, right)
 which gives the margin size specified in number of lines}

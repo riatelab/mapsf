@@ -41,9 +41,11 @@ expect_silent(mf_theme(
   pal_quali = "Dark 3",
   pal_seq = "Greens"
 ))
-
-
 expect_silent(mf_map(mtq, "POP", "prop", leg_frame = TRUE, add = FALSE))
+
+expect_error(mf_theme(x = list(mboboar = c(1, 1, 3, 1))), "Invalid list input.")
+expect_error(mf_theme(x = list(c(1, 1, 3, 1))), "Invalid list input.")
+
 expect_silent(mf_theme(NULL))
 
 expect_equal(mapsf:::get_themes_names(),

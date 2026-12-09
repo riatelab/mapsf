@@ -23,8 +23,8 @@
 #' Use `mf_theme(NULL)` or `mf_theme('base')` to reset to default theme
 #' settings.
 #'
-#' @eval paste0("@param x name of a map theme. One of '",
-#' paste0(get_themes_names(), collapse= "', '" ),
+#' @eval paste0("@param x name of a map theme, or a nammed list of arguments.",
+#' "One of '", paste0(get_themes_names(), collapse= "', '" ),
 #' "'. The default theme is 'base'.")
 #' @param mar a numeral vector of the form c(bottom, left, top, right)
 #' which gives the margin size specified in number of lines
@@ -161,9 +161,10 @@ mf_theme <- function(x,
         "title_banner", "frame", "frame_lwd",
         "frame_lty", "pal_quali", "pal_seq"
       )
-      if (all(names(x) %in% argx)) {
-        theme <- x[names(x) %in% argx]
+      if (is.null(names(x)) || !all(names(x) %in% argx)) {
+        stop("Invalid list input.", call. = FALSE)
       }
+      theme[names(x)] <- x
     } else {
       if (!x %in% names(.gmapsf$themes)) {
         stop("x is not a theme name.", call. = FALSE)
