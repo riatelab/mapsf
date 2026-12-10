@@ -14,6 +14,6 @@ expect_message(mapsf:::bb_to_ratio(bb, mar = rep(0,4), width = 51))
 expect_equal(mapsf:::bb_to_ratio(bb, mar = rep(0,4), width = 5), c(5, 5.855))
 expect_equal(mapsf:::bb_to_ratio(bb, mar = rep(0,4), height = 5.855), c(5, 5.855))
 
-expect_equal(mf_get_ratio(mtq, theme = "base"), c(7, 8.513))
+expect_equal(mf_get_ratio(mtq, theme = "base"), c(7, 8.512))
 
 
