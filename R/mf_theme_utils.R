@@ -1,6 +1,6 @@
 .gmapsf$themes <- list(
   base = list(
-    mar          = c(0.5, 0.5, 2.25, 0.5),
+    mar          = c(0.5, 0.5, 2.25, 0.5) + .01,
     title_tab    = FALSE,
     title_pos    = "center",
     title_inner  = FALSE,
@@ -18,7 +18,7 @@
     pal_seq      = "BrwnYl"
   ),
   grey = list(
-    mar          = c(0.5, 0.5, 2.25, 0.5),
+    mar          = c(0.5, 0.5, 2.25, 0.5) + .01,
     title_tab    = FALSE,
     title_pos    = "center",
     title_inner  = FALSE,
@@ -36,7 +36,7 @@
     pal_quali    = "Pastel 1"
   ),
   sol_light = list(
-    mar          = c(0.5, 0.5, 2.25, 0.5),
+    mar          = c(0.5, 0.5, 2.25, 0.5) + .01,
     title_tab    = FALSE,
     title_pos    = "left",
     title_inner  = FALSE,
@@ -54,7 +54,7 @@
     pal_quali    = "Pastel 1"
   ),
   sol_dark = list(
-    mar = c(0.5, 0.5, 2.25, 0.5),
+    mar = c(0.5, 0.5, 2.25, 0.5) + .01,
     title_tab = FALSE,
     title_pos = "left",
     title_inner = FALSE,
