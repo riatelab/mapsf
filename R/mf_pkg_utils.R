@@ -34,7 +34,7 @@ go <- function(x, opt) {
 
 
 test_cur_plot <- function() {
-  if (dev.cur() == 1) {
+  if (no_plot_yet()) {
     stop("You can only use this feature on an existing plot.", call. = FALSE)
   }
 }
