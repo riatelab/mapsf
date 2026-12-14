@@ -138,7 +138,7 @@ mf_raster <- function(x,
   }
 
 
-  bg <- go(bg, getOption("mapsf.background"))
+  bg <- go(bg, "background")
   leg_box_border <- go(leg_box_border, "highlight")
   leg_fg <- go(leg_fg, "highlight")
   leg_bg <- go(leg_bg, "foreground")
