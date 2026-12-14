@@ -43,6 +43,7 @@ mf_get_chunk_opts <- function(x,
     expandBB = expandBB,
     theme = theme
   )
+  x <- deparse(substitute(x))
 
   # messages
   if (isTRUE(include_theme)) {
@@ -74,7 +75,6 @@ mf_get_chunk_opts <- function(x,
   } else {
     expandBB <- paste0(", expandBB = ", deparse(substitute(expandBB)))
   }
-  x <- deparse(substitute(x))
 
   # output
   message(msg)
