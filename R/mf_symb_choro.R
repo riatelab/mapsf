@@ -83,10 +83,6 @@ symb_choro <- function(x, var,
     border = rep(border, length(pchs))
   )
 
-  if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
-  }
-
   plot(
     st_geometry(x),
     col = cols$col,

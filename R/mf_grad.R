@@ -33,10 +33,6 @@ grad <- function(x,
   breaks <- mf_get_breaks(x = x[[var]], nbreaks = nbreaks, breaks = breaks)
   nbreaks <- length(breaks) - 1
 
-  if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
-  }
-
   if (geom_type == "LINE") {
     lwd <- check_length(
       x = lwd, y = nbreaks, min = 1, max = 4,
@@ -77,9 +73,6 @@ grad <- function(x,
     pch <- length_arg(pch)
     cols <- get_point_cols(pch, col, border)
 
-    if (add == FALSE) {
-      mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
-    }
     # display
     plot(
       st_geometry(x),

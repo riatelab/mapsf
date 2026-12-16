@@ -38,9 +38,7 @@ get_continuous_pal <- function(breaks, pal, alpha) {
 
 mf_raster_multiband <- function(ops, expandBB, bg, add) {
   ops$smooth <- ifelse(is.null(ops$smooth), TRUE, ops$smooth)
-  if (add == FALSE) {
-    mf_ini(ops$x, expandBB = expandBB, bg = bg)
-  }
+  map_init(ops$x, expandBB = expandBB, bg = bg, add = add)
   do.call(terra::plotRGB, ops)
 }
 
@@ -57,9 +55,7 @@ mf_raster_interval <- function(ops, ops_leg, pal, breaks, nbreaks, alpha,
     alpha = alpha, rev = !rev
   )
   # init
-  if (add == FALSE) {
-    mf_ini(ops$x, expandBB = expandBB, bg = bg)
-  }
+  map_init(ops$x, expandBB = expandBB, bg = bg, add = add)
   ops$alpha <- NULL
   # plot
   do.call(terra::plot, ops)
@@ -146,9 +142,7 @@ mf_raster_continuous <- function(ops, ops_leg, breaks, pal, expandBB, add,
     }
   }
 
-  if (add == FALSE) {
-    mf_ini(ops$x, expandBB = expandBB, bg = bg)
-  }
+  map_init(ops$x, expandBB = expandBB, bg = bg, add = add)
 
   ops$alpha <- NULL
   do.call(terra::plot, ops)
@@ -205,9 +199,8 @@ mf_raster_classes <- function(ops, ops_leg, pal, val_order, expandBB,
 
   ops$col <- mod
 
-  if (add == FALSE) {
-    mf_ini(ops$x, expandBB = expandBB, bg = bg)
-  }
+  map_init(ops$x, expandBB = expandBB, bg = bg, add = add)
+
   ops$alpha <- NULL
   do.call(terra::plot, ops)
 

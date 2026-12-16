@@ -49,17 +49,12 @@ mf_label <- function(x,
                      extent = x,
                      expandBB = rep(0, 4),
                      ...) {
-  # margins mgmt
-  op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
-  on.exit(par(op), add = TRUE)
-
-  if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent)
-  }
-
   col <- go(col, "highlight")
   bg <- go(bg, "background")
 
+  op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
+  on.exit(par(op), add = TRUE)
+  map_init(x, expandBB = expandBB, extent = extent, bg = bg, add = add)
 
   words <- x[[var]]
   cc <- st_coordinates(st_centroid(

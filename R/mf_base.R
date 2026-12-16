@@ -13,10 +13,6 @@ base <- function(x,
                  geom_type) {
   col <- get_hex_pal(col, alpha)
 
-  if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
-  }
-
   if (geom_type == "LINE") {
     plot(
       st_geometry(x),
@@ -42,5 +38,5 @@ base <- function(x,
     )
   }
 
-  return(invisible(x))
+  return(invisible(NULL))
 }

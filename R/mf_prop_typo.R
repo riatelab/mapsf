@@ -52,10 +52,6 @@ prop_typo <- function(x, var,
   no_data <- anyNA(cols)
   cols[is.na(cols)] <- col_na
 
-  if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
-  }
-
   # linestring special case
   if (geom_type == "LINE") {
     op_line <- par(lend = 1)

@@ -1,4 +1,8 @@
-mf_ini <- function(x, expandBB = rep(0, 4), extent = NULL, bg) {
+map_init <- function(x, expandBB = rep(0, 4), extent = NULL, bg, add) {
+  if (isTRUE(add)){
+    return(invisible(NULL))
+  }
+
   if (is.null(extent)) {
     extent <- x
   }
@@ -17,11 +21,10 @@ mf_ini <- function(x, expandBB = rep(0, 4), extent = NULL, bg) {
     bb <- terra::ext(x)[c(1, 3, 2, 4)]
     y <- st_as_sfc(st_bbox(bb))
     st_crs(y) <- proj
-    mf_ini(y,
+    map_init(y,
       expandBB = c(rep(-.0399, 4)) + expandBB,
-      extent = extent, bg = bg
+      extent = extent, bg = bg, add = add
     )
-    return(invisible(x))
   }
 
   # transform to sfc bbox
@@ -74,5 +77,5 @@ mf_ini <- function(x, expandBB = rep(0, 4), extent = NULL, bg) {
   }
   mf_title("                ")
 
-  return(invisible(x))
+  return(invisible(NULL))
 }

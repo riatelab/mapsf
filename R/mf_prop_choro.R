@@ -55,11 +55,6 @@ prop_choro <- function(x,
   no_data <- anyNA(cols)
   cols[is.na(cols)] <- col_na
 
-
-  if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
-  }
-
   # sf to df
   x <- sf_to_coords(x)
   # get sizes in inches

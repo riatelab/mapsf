@@ -513,7 +513,8 @@ mf_map <- function(x,
 
   op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
   on.exit(par(op), add = TRUE)
-
+  map_init(argx$x, expandBB = argx$expandBB, extent = argx$extent,
+           bg = argx$bg, add = argx$add)
   do.call(what = get(type), argx)
 
   return(invisible(x))

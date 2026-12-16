@@ -32,10 +32,6 @@ prop <- function(x,
   x <- prop_data_cleaning(x, var)
   val_max <- get_val_max(x, var, val_max)
 
-  if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
-  }
-
   if (geom_type == "LINE") {
     op_line <- par(lend = 1)
     on.exit(par(op_line), add = TRUE)

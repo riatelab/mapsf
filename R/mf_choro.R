@@ -44,11 +44,6 @@ choro <- function(x, var,
   no_data <- anyNA(cols)
   cols[is.na(cols)] <- col_na
 
-
-  if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
-  }
-
   if (geom_type == "LINE") {
     plot(st_geometry(x), col = cols, lwd = lwd, add = TRUE)
     leg(

@@ -26,19 +26,20 @@ mf_shadow <- function(x, col, cex = 1, add = FALSE, extent = x, bg,
   if (get_geom_type(x) != "POLYGON") {
     stop("x must be an sf or sfc POLYGON object.", call. = FALSE)
   }
+
+  bg <- go(bg, "background")
+  col <- go(col, "highlight")
+
   op <- par(mar = getOption("mapsf.mar"), no.readonly = TRUE)
   on.exit(par(op), add = TRUE)
-  bg <- go(bg, "background")
+  map_init(x, expandBB = expandBB, extent = extent, bg = bg, add = add)
 
-  if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
-  }
-  col <- go(col, "highlight")
   xyi <- xyinch(1)
   ratio <- xyi[2] / xyi[1]
   d_x <- cex * strwidth("M", units = "user", cex = 1) / 3
   d_y <- d_x * ratio
   z <- st_geometry(x) + c(d_x, -d_y)
+
   mf_map(
     x = z, type = "base", col = col,
     border = col, lwd = .5, add = TRUE

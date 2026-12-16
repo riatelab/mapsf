@@ -62,9 +62,7 @@ mf_graticule <- function(x,
                          add = TRUE) {
   bg <- go(bg, "background")
 
-  if (add == FALSE) {
-    mf_ini(x, expandBB = expandBB, extent = extent, bg = bg)
-  }
+  map_init(x, expandBB = expandBB, extent = extent, bg = bg, add = add)
 
   col <- go(col, "highlight")
 
