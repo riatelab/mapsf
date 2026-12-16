@@ -187,6 +187,9 @@ mf_raster <- function(x,
     ops_leg <- mget(ls(pattern = "leg_"))
     ops$smooth <- ifelse(is.null(ops$smooth), FALSE, ops$smooth)
 
+    # map init
+    map_init(ops$x, expandBB = expandBB, bg = bg, add = add)
+
     if (ops$type == "interval") {
       mf_raster_interval(
         ops, ops_leg, pal, breaks, nbreaks, alpha, rev, add, expandBB, bg

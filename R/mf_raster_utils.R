@@ -54,8 +54,7 @@ mf_raster_interval <- function(ops, ops_leg, pal, breaks, nbreaks, alpha,
     pal = pal, nbreaks = length(ops$breaks) - 1,
     alpha = alpha, rev = !rev
   )
-  # init
-  map_init(ops$x, expandBB = expandBB, bg = bg, add = add)
+
   ops$alpha <- NULL
   # plot
   do.call(terra::plot, ops)
@@ -142,8 +141,6 @@ mf_raster_continuous <- function(ops, ops_leg, breaks, pal, expandBB, add,
     }
   }
 
-  map_init(ops$x, expandBB = expandBB, bg = bg, add = add)
-
   ops$alpha <- NULL
   do.call(terra::plot, ops)
 
@@ -198,8 +195,6 @@ mf_raster_classes <- function(ops, ops_leg, pal, val_order, expandBB,
   mod <- mod[order(mod$ID), "col"]
 
   ops$col <- mod
-
-  map_init(ops$x, expandBB = expandBB, bg = bg, add = add)
 
   ops$alpha <- NULL
   do.call(terra::plot, ops)
