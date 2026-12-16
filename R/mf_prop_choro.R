@@ -135,5 +135,5 @@ prop_choro <- function(x,
     adj = leg_adj,
     frame_border = leg_frame_border
   )
-  return(invisible(x))
+  return(invisible(NULL))
 }
