@@ -284,7 +284,7 @@ default_add <- function(add, type) {
     }
   } else {
     if (no_plot_yet() && isTRUE(add)) {
-      stop("No geographic layer has been mapped yet. Use add=FALSE.",
+      stop("No geographic layer has been mapped yet. Use add = FALSE.",
         call. = FALSE
       )
     }
