@@ -25,7 +25,7 @@ reference:
     desc: Package description
     contents:
     - mapsf
-    - mapsf-deprecated
+    - mapsf-defunct
   - title: "Symbology"
     desc: These functions display cartographic layers.
     contents:
@@ -63,6 +63,8 @@ reference:
     - mf_get_pal
     - mf_get_pencil
     - mf_get_ratio
+    - mf_get_chunk_opts
+    - mf_get_defaults
 
 figures:
   dev: grDevices::png
